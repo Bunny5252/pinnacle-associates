@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none">
+  <ellipse cx="280" cy="220" rx="320" ry="90" fill="white" fill-opacity="0.22"/>
+  <ellipse cx="520" cy="200" rx="280" ry="75" fill="white" fill-opacity="0.18"/>
+  <ellipse cx="780" cy="230" rx="360" ry="95" fill="white" fill-opacity="0.2"/>
+  <ellipse cx="1020" cy="210" rx="240" ry="70" fill="white" fill-opacity="0.15"/>
+</svg>

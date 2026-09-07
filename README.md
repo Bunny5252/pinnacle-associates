@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pinnacle Associates
 
-## Getting Started
+Production marketing site for **Pinnacle Associates** — civil engineering contractors in Dahod, Gujarat.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui + GSAP
+- react-hook-form + zod
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — local development
+- `npm run build` — production build
+- `npm run start` — run production server
+- `npm run lint` — ESLint
+- `bash scripts/import-client-assets.sh` — import client photos/video from Downloads
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Path | Page |
+|------|------|
+| `/` | Home — scroll hero, featured projects, teasers |
+| `/about` | Company story, team, industrial strip |
+| `/services` | Services grid |
+| `/process` | Delivery process |
+| `/projects` | Filterable portfolio index |
+| `/projects/[slug]` | Project detail + gallery lightbox |
+| `/contact` | Quote form, map, partner phones |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Client assets
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run the import script after updating files in:
 
-## Deploy on Vercel
+- `/Users/amici/Downloads/Pinnacle Data` — project folders, industrial shoots, 3D PDFs
+- `/Users/amici/Downloads/Notions 3by2` — interior photography
+- Partner photos and hero video paths are configured in `scripts/import-client-assets.sh`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Outputs:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `public/images/projects/` — cover images + per-slug galleries
+- `public/images/team/` — partner portraits
+- `public/images/industrial/` — drone strip for About
+- `public/images/about/` — about section photos
+- `public/video/hero.mp4` — hero video (optional future use)
+- `public/documents/` — 3D PDF links for project pages
+
+## Images config
+
+[lib/data/images.ts](lib/data/images.ts):
+
+```ts
+export const siteImages = {
+  heroBackground: "/images/hero-bg.jpg", // replace with cliff when ready
+  heroReveal: "/images/hero-reveal.jpg", // property expands on scroll
+  aboutPrimary: "/images/about/about-primary.jpg",
+  aboutSecondary: "/images/about/about-secondary.jpg",
+};
+```
+
+Swap `hero-bg.jpg` only when the cliff photo is ready — `hero-reveal.jpg` can stay on the property shot.
+
+## Projects data
+
+Real project entries live in [lib/data/projects.ts](lib/data/projects.ts) with `slug`, `coverImage`, and `gallery[]` paths. Team and contact data:
+
+- [lib/data/team.ts](lib/data/team.ts)
+- [lib/site.ts](lib/site.ts) — Yusuf Corner address, partner phones
+
+## Contact form
+
+`POST /api/quote` validates with zod, rate-limits by IP (in-memory), sanitizes input, and logs the payload server-side. Wire an email provider for production delivery.
+
+## Deploy
+
+Build passes with `npm run build`. Deploy to Vercel or Netlify; set `siteConfig.url` in `lib/site.ts` to the production domain for sitemap/OG metadata.
+
+## Design
+
+Material palette and editorial layout in `app/globals.css`. Display type: uppercase Geist 800. Labels: `MetaLabel` (rust tick + mono uppercase).

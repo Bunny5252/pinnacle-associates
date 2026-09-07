@@ -1,0 +1,23 @@
+{
+  "skill_name": "amici-premium-web",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a homepage hero + footer for a Dahod construction company called Pinnacle Associates. Use Hybrid C: cinematic-sticky hero, Ink Mono, keep their copy. Make the building fill the bottom third and add a premium dark footer with newsletter and large links.",
+      "expected_output": "Chooses cinematic-sticky + Ink Mono; Instrument Sans + Lora; dense building hero; FIND-like footer; no purple gradients or Inter.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Restyle an architecture studio homepage to feel like Septiembre / Normal is Boring — project-first, bold type with italic emphasis, minimal cards.",
+      "expected_output": "editorial-chapters or typographic-luxury; panels/lists; generous whitespace; no card-grid spam.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "New marketing site for an interiors firm. I like Smeulders dark project carousels. Ask me what you need then propose palette + hero archetype.",
+      "expected_output": "Runs checklist (asks archetype/palette if missing); proposes project-carousel + dark palette; does not invent FIND sky hero by default.",
+      "files": []
+    }
+  ]
+}

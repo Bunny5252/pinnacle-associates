@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local image tooling
+.venv-img/
+.rembg-cache/
+
+# local verification artifacts
+.tmp-verify/
