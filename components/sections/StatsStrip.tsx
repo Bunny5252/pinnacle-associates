@@ -23,8 +23,8 @@ export function StatsStrip() {
           </h2>
           <p className="mt-4 max-w-xl text-body text-steel-dark">
             Residential towers, commercial halls, structural RCC, and select
-            interiors across Gujarat — delivered with both partners present
-            through critical stages and handover.
+            interiors across Gujarat — delivered with partners present through
+            critical stages and handover.
           </p>
         </GsapReveal>
 

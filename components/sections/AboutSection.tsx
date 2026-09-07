@@ -54,8 +54,8 @@ export function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
                 )}
               >
                 <p>
-                  Pinnacle Associates was founded in 2017 by two B.Tech civil
-                  engineers, with head office in Dahod. Both partners still
+                  Pinnacle Associates was founded in 2017 by B.Tech civil
+                  engineers, with head office in Dahod. The partners still
                   supervise every site personally — from RCC structural work and
                   commercial towers to residential handover across Gujarat.
                 </p>

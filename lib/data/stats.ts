@@ -7,7 +7,7 @@ export type StatItem = {
 
 export const stats: StatItem[] = [
   {
-    value: 2,
+    value: 3,
     title: "Partner engineers",
     description:
       "On site for critical stages — not handed off to a remote site office.",

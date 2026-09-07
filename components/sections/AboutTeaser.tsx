@@ -39,7 +39,7 @@ export function AboutTeaser() {
               not delegated to a site office you never meet.
             </p>
             <p className="mt-6 max-w-xl text-sm font-medium tracking-[-0.01em] text-steel-dark md:mt-8 md:text-base">
-              Two civil engineers. One standard. Partners accountable from
+              Three partner engineers. One standard. Accountable from
               foundation to handover.
             </p>
           </GsapReveal>

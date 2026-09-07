@@ -18,7 +18,7 @@ function PartnerCard({ partner }: { partner: TeamMember }) {
           src={partner.image}
           alt={partner.name}
           fill
-          sizes="(max-width: 768px) 100vw, 50vw"
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className={cn(
             "object-cover grayscale transition-[filter,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
             "scale-105 motion-reduce:scale-100 group-hover:scale-100 group-focus-within:scale-100",
@@ -32,6 +32,9 @@ function PartnerCard({ partner }: { partner: TeamMember }) {
           {partner.name}
         </span>
         <span className="text-sm text-steel-dark">{partner.role}</span>
+        {partner.qualification ? (
+          <span className="text-sm text-steel">{partner.qualification}</span>
+        ) : null}
         {partner.phone ? (
           <span className="mt-1 text-sm text-charcoal group-hover:underline">
             {partner.phone}
@@ -61,7 +64,7 @@ function PartnerGrid({ members }: { members: TeamMember[] }) {
   if (withImages.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
       {withImages.map((partner) => (
         <PartnerCard key={partner.id} partner={partner} />
       ))}

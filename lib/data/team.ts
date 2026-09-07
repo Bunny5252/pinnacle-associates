@@ -37,6 +37,18 @@ export const partners: TeamMember[] = [
     cutout: false,
     featured: true,
   },
+  {
+    id: "mohammad-zozwala",
+    name: "Mohammad Zozwala",
+    role: "Structural Engineer",
+    qualification: "B.E / M.E Structures",
+    phone: "+91 94093 17502",
+    phoneHref: "tel:+919409317502",
+    image: "/images/team/mohammad-zozwala.jpg",
+    imagePosition: "center 18%",
+    cutout: false,
+    featured: true,
+  },
 ];
 
 export const activePartners = partners.filter((partner) => Boolean(partner.name));
