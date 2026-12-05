@@ -94,7 +94,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           >
             <Image
               src={src}
-              alt={`${title} — photo ${index + 1}`}
+              alt={`${title}, photo ${index + 1}`}
               fill
               className="object-cover transition-transform duration-300 hover:scale-[1.02]"
               sizes="(max-width: 768px) 50vw, 33vw"
@@ -151,7 +151,7 @@ export function ProjectGallery({ images, title }: ProjectGalleryProps) {
           >
             <Image
               src={images[activeIndex]!}
-              alt={`${title} — photo ${activeIndex + 1}`}
+              alt={`${title}, photo ${activeIndex + 1}`}
               fill
               className="object-contain"
               sizes="100vw"

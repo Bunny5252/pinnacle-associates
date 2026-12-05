@@ -21,9 +21,12 @@ import {
   quoteSchema,
   type QuoteFormValues,
 } from "@/lib/quote/schema";
+import { siteConfig } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
+
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${siteConfig.email}`;
 
 export function QuoteForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -39,7 +42,6 @@ export function QuoteForm() {
     resolver: zodResolver(quoteSchema),
     defaultValues: {
       name: "",
-      phone: "",
       email: "",
       projectType: undefined,
       budget: "",
@@ -52,18 +54,58 @@ export function QuoteForm() {
     setStatus("submitting");
     setErrorMessage("");
 
+    // Honeypot: pretend success so bots get no signal.
+    if (values.website && values.website.length > 0) {
+      setStatus("success");
+      reset();
+      return;
+    }
+
+    const messageBody = [
+      `Project type: ${values.projectType}`,
+      values.budget ? `Budget: ${values.budget}` : null,
+      "",
+      values.message,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+
     try {
-      const response = await fetch("/api/quote", {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          message: messageBody,
+          _subject: `Quote request: ${values.projectType} | ${siteConfig.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
       });
 
+      const payload = (await response.json().catch(() => null)) as {
+        success?: string | boolean;
+        message?: string;
+        error?: string;
+      } | null;
+
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as {
-          error?: string;
-        } | null;
-        throw new Error(payload?.error ?? "Unable to send request.");
+        throw new Error(
+          payload?.message ?? payload?.error ?? "Unable to send request."
+        );
+      }
+
+      const ok =
+        payload?.success === true ||
+        payload?.success === "true" ||
+        response.status === 200;
+
+      if (!ok) {
+        throw new Error(payload?.message ?? "Unable to send request.");
       }
 
       setStatus("success");
@@ -82,11 +124,11 @@ export function QuoteForm() {
         <div className="border border-hairline bg-[#f1f1f1] p-8">
           <p className="label-mono text-steel-dark">Request received</p>
           <h3 className="mt-3 text-display-md font-medium text-charcoal">
-            We&apos;ll typically be in touch within 48 hours.
+            Thanks. We have your request.
           </h3>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-steel-dark">
-            A partner will review your scope and schedule a site visit with a
-            preliminary estimate.
+            The team will review your scope and follow up by email about a site
+            visit and preliminary estimate.
           </p>
           <Button
             type="button"
@@ -122,28 +164,12 @@ export function QuoteForm() {
         />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div>
-          <Label htmlFor="name">Name</Label>
-          <Input id="name" autoComplete="name" {...register("name")} />
-          {errors.name ? (
-            <p className="mt-2 text-xs text-destructive">{errors.name.message}</p>
-          ) : null}
-        </div>
-        <div>
-          <Label htmlFor="phone">Phone</Label>
-          <Input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            {...register("phone")}
-          />
-          {errors.phone ? (
-            <p className="mt-2 text-xs text-destructive">
-              {errors.phone.message}
-            </p>
-          ) : null}
-        </div>
+      <div>
+        <Label htmlFor="name">Name</Label>
+        <Input id="name" autoComplete="name" {...register("name")} />
+        {errors.name ? (
+          <p className="mt-2 text-xs text-destructive">{errors.name.message}</p>
+        ) : null}
       </div>
 
       <div>
@@ -227,7 +253,7 @@ export function QuoteForm() {
 
       <p className="text-xs leading-relaxed text-steel-dark">
         We use your details only to respond to this enquiry and schedule a site
-        visit or call. See our{" "}
+        visit. See our{" "}
         <Link href="/privacy" className="underline hover:text-charcoal">
           privacy policy
         </Link>{" "}

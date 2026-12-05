@@ -62,7 +62,7 @@ export function HandoverFilm({ className }: HandoverFilmProps) {
         {reducedMotion ? (
           <Image
             src={siteImages.handoverPoster}
-            alt="Finished interior at handover — living room still"
+            alt="Finished interior at handover, living room still"
             fill
             className="object-cover"
             sizes="(max-width: 768px) 90vw, 26rem"

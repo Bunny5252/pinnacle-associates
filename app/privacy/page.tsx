@@ -33,11 +33,11 @@ export default function PrivacyPage() {
             <h2 className="text-display-md text-charcoal">What we collect</h2>
             <p className="mt-3">
               When you submit the quote request form, we collect your name,
-              phone number, email address, project type, optional budget note,
-              and the message you write about your project. We may also receive
-              technical details such as your IP address for basic rate limiting
-              and abuse prevention. We do not use your enquiry for marketing
-              beyond responding to that request unless you separately agree.
+              email address, project type, optional budget note, and the message
+              you write about your project. We may also receive technical details
+              such as your IP address for basic rate limiting and abuse
+              prevention. We do not use your enquiry for marketing beyond
+              responding to that request unless you separately agree.
             </p>
           </div>
 
@@ -45,21 +45,21 @@ export default function PrivacyPage() {
             <h2 className="text-display-md text-charcoal">Why we collect it</h2>
             <p className="mt-3">
               We use this information only to respond to your enquiry, schedule
-              a site visit or call, and prepare a preliminary estimate. We do
-              not sell your personal information.
+              a site visit, and prepare a preliminary estimate. We do not sell
+              your personal information.
             </p>
           </div>
 
           <div>
             <h2 className="text-display-md text-charcoal">Who sees it</h2>
             <p className="mt-3">
-              Enquiry details are reviewed by our partners at Pinnacle
-              Associates in {siteConfig.location}. Processors that may handle
+              Enquiry details are reviewed by Pinnacle Associates in{" "}
+              {siteConfig.location}. Processors that may handle
               data on our behalf include our website hosting provider (for
               example Vercel or Netlify, depending on deployment) and, when
               email delivery is enabled, an email delivery provider. The contact
               page embeds a Google Maps view; Google may process technical data
-              such as IP address when that map loads — see{" "}
+              such as IP address when that map loads. See{" "}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
@@ -100,8 +100,8 @@ export default function PrivacyPage() {
             <p className="mt-3">
               We apply reasonable security practices for a marketing site,
               including HTTPS in transit, input validation on form submissions,
-              rate limiting, and access limited to partners who need to respond
-              to enquiries. No method of transmission or storage is fully
+              rate limiting, and access limited to the Pinnacle team who need to
+              respond to enquiries. No method of transmission or storage is fully
               secure; please avoid sending unnecessary sensitive documents
               through the quote form.
             </p>
@@ -147,10 +147,9 @@ export default function PrivacyPage() {
                 className="link-underline text-charcoal"
               >
                 {siteConfig.email}
-              </a>{" "}
-              or call {siteConfig.phone}. If you are not satisfied with our
-              response, you may escalate to the Data Protection Board of India
-              as provided under the DPDP Act.
+              </a>
+              . If you are not satisfied with our response, you may escalate to
+              the Data Protection Board of India as provided under the DPDP Act.
             </p>
           </div>
 

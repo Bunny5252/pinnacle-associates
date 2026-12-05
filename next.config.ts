@@ -7,7 +7,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob:",
   "media-src 'self'",
   "font-src 'self' https://fonts.gstatic.com",
-  "connect-src 'self'",
+  "connect-src 'self' https://formsubmit.co",
   "frame-src https://www.google.com https://maps.google.com",
 ].join("; ");
 

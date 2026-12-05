@@ -119,7 +119,7 @@ export function ThreeDBookTestimonial({
             <p className="label-mono mt-2 text-xs text-white/60">{location}</p>
             <div className="mt-6 h-px w-12 bg-white/40" />
             <p className="mt-4 text-center text-xs text-white/75 sm:text-sm">
-              3D documentation — flip to explore
+              3D documentation · flip to explore
             </p>
           </div>
 
@@ -162,7 +162,7 @@ export function ThreeDBookTestimonial({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={page.src}
-                alt={`${title} — ${page.label}`}
+                alt={`${title}, ${page.label}`}
                 draggable={false}
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center pt-8"
               />

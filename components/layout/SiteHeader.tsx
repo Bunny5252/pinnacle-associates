@@ -29,6 +29,7 @@ export function SiteHeader() {
   if (pathname !== navPath) {
     setNavPath(pathname);
     setNavHidden(false);
+    setMenuOpen(false);
   }
 
   useEffect(() => {

@@ -4,12 +4,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 import { ScrollTrigger } from "@/lib/gsap/register";
-import { scrollPageToTop } from "@/lib/lenis-control";
+import {
+  recoverPageScroll,
+  scrollPageToTop,
+} from "@/lib/lenis-control";
 
 /**
  * Reset scroll to top on every client-side route change.
  * useLayoutEffect runs before paint so Lenis cannot flash the previous offset
  * (mid-About scrollY was landing mid-hero on `/`).
+ *
+ * Delayed recover + ScrollTrigger.refresh remeasures after the new page
+ * (and home hero 500vh track) mounts — fixes stuck wheel after multi-page nav.
  */
 export function ScrollToTopOnNavigate() {
   const pathname = usePathname();
@@ -24,6 +30,7 @@ export function ScrollToTopOnNavigate() {
   useLayoutEffect(() => {
     if (isInitialRoute.current) return;
 
+    recoverPageScroll();
     scrollPageToTop({
       immediate: true,
       resetHero: pathname === "/",
@@ -36,15 +43,27 @@ export function ScrollToTopOnNavigate() {
       return;
     }
 
-    const id = window.setTimeout(() => {
+    const run = () => {
+      recoverPageScroll();
       scrollPageToTop({
         immediate: true,
         resetHero: pathname === "/",
       });
       ScrollTrigger.refresh();
-    }, 0);
+    };
 
-    return () => window.clearTimeout(id);
+    const id0 = window.setTimeout(run, 0);
+    const id1 = window.setTimeout(run, 120);
+    const id2 = window.setTimeout(() => {
+      recoverPageScroll();
+      ScrollTrigger.refresh();
+    }, 320);
+
+    return () => {
+      window.clearTimeout(id0);
+      window.clearTimeout(id1);
+      window.clearTimeout(id2);
+    };
   }, [pathname]);
 
   return null;

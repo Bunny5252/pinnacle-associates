@@ -16,7 +16,7 @@ export function ProjectRenderBook({ slug, title }: ProjectRenderBookProps) {
     <div className="mt-10 border border-hairline bg-concrete-warm p-6 md:mt-12 md:p-8">
       <h2 className="text-display-md text-charcoal">3D documentation</h2>
       <p className="mt-3 max-w-xl text-sm text-steel-dark">
-        Flip through the interior render set for {title} — cover, room index,
+        Flip through the interior render set for {title}: cover, room index,
         and full-page views.
       </p>
       <Link

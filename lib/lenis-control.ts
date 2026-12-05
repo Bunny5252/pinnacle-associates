@@ -48,6 +48,28 @@ export function unlockPageScroll() {
   }
 }
 
+/** Route transitions must never leave a leaked menu/lightbox lock. */
+export function forceUnlockPageScroll() {
+  lockCount = 0;
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+  document.body.style.height = "";
+  document.body.style.position = "";
+  document.body.style.paddingRight = "";
+  document.body.style.top = "";
+  lenisInstance?.start();
+}
+
+/**
+ * Full recovery after client navigations — unlock, restart Lenis, and
+ * remeasure so sticky/hero height changes cannot leave wheel scroll dead.
+ */
+export function recoverPageScroll() {
+  forceUnlockPageScroll();
+  lenisInstance?.resize?.();
+  lenisInstance?.start();
+}
+
 function nativeScrollToTop() {
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
@@ -91,11 +113,16 @@ export function scrollPageToTop(options?: {
     requestAnimationFrame(() => {
       if (lenisInstance) {
         lenisInstance.scrollTo(0, { immediate: true, force: true });
+        if (lockCount === 0) lenisInstance.start();
       }
       nativeScrollToTop();
       requestAnimationFrame(() => {
         if (lenisInstance) {
           lenisInstance.scrollTo(0, { immediate: true, force: true });
+          if (lockCount === 0) {
+            lenisInstance.start();
+            lenisInstance.resize?.();
+          }
         }
         nativeScrollToTop();
       });

@@ -6,7 +6,7 @@ const defaultOgImage = {
   url: "/images/hero/sky-plate.jpg",
   width: 1200,
   height: 630,
-  alt: `${siteConfig.name} — civil engineering contractors in ${siteConfig.location}`,
+  alt: `${siteConfig.name}, civil engineering contractors in ${siteConfig.location}`,
 };
 
 export function createPageMetadata(

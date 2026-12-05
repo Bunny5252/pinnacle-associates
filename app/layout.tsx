@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteProviders } from "@/components/providers/SiteProviders";
 import { LocalBusinessJsonLd } from "@/components/site/JsonLd";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -24,14 +25,14 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
   alternates: { canonical: siteConfig.url },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
         url: "/images/hero/sky-plate.jpg",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — ${siteConfig.location}`,
+        alt: `${siteConfig.name}, ${siteConfig.location}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
     images: ["/images/hero/sky-plate.jpg"],
   },
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteHeader />
           <main id="main-content">{children}</main>
           <SiteFooter />
+          <WhatsAppFloat />
         </SiteProviders>
       </body>
     </html>

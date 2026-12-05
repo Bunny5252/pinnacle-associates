@@ -7,7 +7,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "They treated our home like their own — handed over three weeks early, not a single crack in two monsoons.",
+      "They treated our home like their own. Handed over three weeks early, and not a single crack in two monsoons.",
     name: "Rajesh & Nita Patel",
     role: "Villa Owners, Dahod",
   },
@@ -18,7 +18,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Both partners on site through the whole build — that's why we came back.",
+      "We came back because the same people stayed on our site through the whole build.",
     name: "Kiran Desai",
     role: "Commercial Client",
   },

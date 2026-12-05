@@ -37,11 +37,18 @@ function LenisGsapBridge() {
       ScrollTrigger.refresh();
     };
 
+    const onPageShow = () => {
+      lenis.start();
+      lenis.resize();
+      ScrollTrigger.refresh();
+    };
+
     const onResize = () => {
       ScrollTrigger.refresh();
     };
 
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pageshow", onPageShow);
     window.addEventListener("orientationchange", onResize);
 
     return () => {
@@ -49,6 +56,7 @@ function LenisGsapBridge() {
       lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(onTick);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("orientationchange", onResize);
     };
   }, [lenis]);

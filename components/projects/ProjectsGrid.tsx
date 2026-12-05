@@ -8,7 +8,7 @@ import { Container } from "@/components/site/Container";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import {
-  projects,
+  getListedProjects,
   type Project,
   type ProjectFilter,
 } from "@/lib/data/projects";
@@ -22,9 +22,9 @@ type ProjectsGridProps = {
 };
 
 export function ProjectsGrid({
-  items = projects,
+  items = getListedProjects(),
   showFilters = true,
-  title = "Built across Gujarat — residential, commercial, and infrastructure.",
+  title = "Selected sites in Gujarat.",
   description,
   limit,
 }: ProjectsGridProps) {

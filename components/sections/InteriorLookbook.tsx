@@ -28,7 +28,7 @@ function StageFrame({
       type="button"
       onClick={(event) => onOpen(event.currentTarget)}
       className="group relative block w-full cursor-zoom-in overflow-hidden border border-hairline bg-white text-left"
-      aria-label={`Open gallery — ${image.alt}`}
+      aria-label={`Open gallery: ${image.alt}`}
     >
       <div
         className={cn(

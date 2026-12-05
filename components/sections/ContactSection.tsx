@@ -20,35 +20,13 @@ export function ContactSection({ showMap = false }: ContactSectionProps) {
                 Request a site visit.
               </h2>
               <p className="mt-5 max-w-md text-body text-steel-dark">
-                Send your project scope and we&apos;ll typically respond within
-                48 hours with a site visit and preliminary estimate.
+                Use the form or email. Include plot location, project type, and
+                your preferred timeline.
               </p>
             </Reveal>
 
             <Reveal delay={100}>
               <dl className="mt-12 space-y-8">
-                <div>
-                  <dt className="text-sm text-steel-dark">Hussain Kaydawala</dt>
-                  <dd className="mt-2">
-                    <a
-                      href={siteConfig.phoneHref}
-                      className="link-underline cursor-pointer text-lg font-medium tracking-[-0.01em] text-charcoal"
-                    >
-                      {siteConfig.phone}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-steel-dark">Talib Jiniya</dt>
-                  <dd className="mt-2">
-                    <a
-                      href={siteConfig.phoneSecondaryHref}
-                      className="link-underline cursor-pointer text-lg font-medium tracking-[-0.01em] text-charcoal"
-                    >
-                      {siteConfig.phoneSecondary}
-                    </a>
-                  </dd>
-                </div>
                 <div>
                   <dt className="text-sm text-steel-dark">Email</dt>
                   <dd className="mt-2">

@@ -30,35 +30,20 @@ export function SiteFooter() {
               <span aria-hidden>→</span>
             </Link>
 
-            <div className="mt-14 grid gap-8 sm:grid-cols-3">
-            <div>
-              <p className="text-sm text-white/55">Head Office</p>
-              <p className="mt-2 text-base font-medium leading-snug tracking-[-0.01em]">
-                {siteConfig.address}
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-white/55">Email Us</p>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="link-underline mt-2 inline-block text-lg font-medium tracking-[-0.01em]"
-              >
-                {siteConfig.email}
-              </a>
-            </div>
-            <div>
-              <p className="text-sm text-white/55">Call Us</p>
+            <div className="mt-14 grid gap-8 sm:grid-cols-2">
+              <div>
+                <p className="text-sm text-white/55">Head Office</p>
+                <p className="mt-2 text-base font-medium leading-snug tracking-[-0.01em]">
+                  {siteConfig.address}
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-white/55">Email Us</p>
                 <a
-                  href={siteConfig.phoneHref}
-                  className="mt-2 block text-lg font-medium tracking-[-0.01em] transition-opacity hover:opacity-70"
+                  href={`mailto:${siteConfig.email}`}
+                  className="link-underline mt-2 inline-block text-lg font-medium tracking-[-0.01em]"
                 >
-                  {siteConfig.phone}
-                </a>
-                <a
-                  href={siteConfig.phoneSecondaryHref}
-                  className="mt-1 block text-base font-medium text-white/70 transition-opacity hover:opacity-100"
-                >
-                  {siteConfig.phoneSecondary}
+                  {siteConfig.email}
                 </a>
               </div>
             </div>
@@ -103,12 +88,12 @@ export function SiteFooter() {
           PINNACLE
         </p>
         <p className="mt-3 text-sm font-medium tracking-[0.2em] text-white/55 uppercase">
-          Associates — Built to Endure
+          Associates. Built to Endure
         </p>
 
           <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 Pinnacle Associates — {siteConfig.location}. All rights
+            © 2026 Pinnacle Associates, {siteConfig.location}. All rights
             reserved.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">

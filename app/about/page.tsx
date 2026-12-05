@@ -6,8 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "About Us — Partners Accountable on Every Site",
-  "Meet Pinnacle Associates — civil engineering partners delivering residential, commercial, and RCC projects across Gujarat. Founded in 2017; head office in Dahod.",
+  "About Pinnacle Associates | Dahod Civil Contractors",
+  "Pinnacle Associates is a Dahod-based civil contracting firm founded in 2017. Meet the civil and structural engineers behind the work.",
   "/about"
 );
 
@@ -22,8 +22,8 @@ export default function AboutPage() {
       />
       <PageHero
         label="About"
-        title="Partners accountable on every site."
-        description="Two B.Tech civil engineers — personally accountable from structural RCC through handover across Gujarat."
+        title="A Dahod firm built around civil engineering."
+        description="Founded in 2017. Head office on Godi Road. Residential, commercial, and structural packages across Gujarat."
       />
       <AboutSection showHeader={false} />
       <TeamSection />

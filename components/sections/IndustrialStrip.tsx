@@ -22,7 +22,7 @@ export function IndustrialStrip() {
               <div className="relative h-48 w-72 overflow-hidden border border-hairline/30 sm:h-56 sm:w-80">
                 <Image
                   src={src}
-                  alt={`On-site construction documentation — image ${index + 1}`}
+                  alt={`On-site construction documentation, image ${index + 1}`}
                   fill
                   className="object-cover"
                   sizes="320px"

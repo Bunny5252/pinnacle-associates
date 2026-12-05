@@ -13,10 +13,10 @@ export function AboutTeaser() {
           <GsapReveal className="lg:col-span-5">
             <SectionLabel>Why Pinnacle</SectionLabel>
             <p className="mt-6 max-w-md text-body text-steel-dark">
-              Pinnacle Associates is a partner-led civil contracting firm. Two
-              engineers stay on site through execution — residential, commercial,
-              and structural RCC work from footing to handover, with projects
-              delivered across Gujarat.
+              Pinnacle Associates is a Dahod-based civil contracting firm,
+              founded in 2017. We take residential towers, commercial builds,
+              and structural RCC work across Gujarat with drawings, pours, and
+              finishes under one roof.
             </p>
             <div className="relative mt-10 aspect-[4/5] w-full max-w-md overflow-hidden border border-hairline bg-concrete-soft lg:mt-12">
               <Image
@@ -31,16 +31,12 @@ export function AboutTeaser() {
 
           <GsapReveal delay={100} className="lg:col-span-7">
             <h2 className="text-section max-w-3xl text-charcoal">
-              Built to endure — on structure and on schedule.
+              Strong structure. Schedules you can plan around.
             </h2>
             <p className="text-lede mt-6 max-w-2xl text-charcoal md:mt-8">
-              We are civil engineers first. That means RCC work, staged quality
-              checks, and site supervision handled directly by the partners —
-              not delegated to a site office you never meet.
-            </p>
-            <p className="mt-6 max-w-xl text-sm font-medium tracking-[-0.01em] text-steel-dark md:mt-8 md:text-base">
-              Three partner engineers. One standard. Accountable from
-              foundation to handover.
+              We are civil engineers first. That shows up in how we price a
+              footing, how we hold a slab pour, and how we close a snag list
+              before keys change hands.
             </p>
           </GsapReveal>
         </div>

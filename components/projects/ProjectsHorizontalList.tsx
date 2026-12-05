@@ -8,9 +8,9 @@ import { useMemo, useRef, useState, type FocusEvent } from "react";
 import { Container } from "@/components/site/Container";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import {
+  getListedProjects,
   projectFilterLabel,
   projectFilters,
-  projects,
   type Project,
   type ProjectFilter,
 } from "@/lib/data/projects";
@@ -23,7 +23,7 @@ type ProjectsHorizontalListProps = {
 };
 
 export function ProjectsHorizontalList({
-  items = projects,
+  items = getListedProjects(),
 }: ProjectsHorizontalListProps) {
   const reducedMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
@@ -61,6 +61,7 @@ export function ProjectsHorizontalList({
             start: "top top",
             end: () => `+=${getScrollDistance()}`,
             pin: true,
+            pinSpacing: true,
             scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -68,9 +69,10 @@ export function ProjectsHorizontalList({
         });
 
         return () => {
-          tween.scrollTrigger?.kill();
+          tween.scrollTrigger?.kill(true);
           tween.kill();
           gsap.set(track, { clearProps: "transform" });
+          gsap.set(pin, { clearProps: "transform,top,left,width,position,zIndex" });
         };
       });
 
@@ -141,11 +143,10 @@ export function ProjectsHorizontalList({
         <Container className="section-space">
           <SectionLabel>Projects</SectionLabel>
           <h1 className="text-section mt-5 font-medium text-charcoal">
-            Built across Gujarat.
+            Selected sites in Gujarat.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-steel-dark">
-            Residential towers, commercial halls, infrastructure, and interior
-            execution — delivered with structural precision.
+            Filter by category. Open a project for photographs, year, and location.
           </p>
           {FilterNav}
           <ul className="mt-10 space-y-8">
@@ -158,7 +159,7 @@ export function ProjectsHorizontalList({
                   <div className="relative aspect-[4/5] overflow-hidden border border-hairline bg-charcoal">
                     <Image
                       src={project.coverImage}
-                      alt={`${project.title} — ${project.location}`}
+                      alt={`${project.title}, ${project.location}`}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -191,11 +192,11 @@ export function ProjectsHorizontalList({
           <div className="flex h-full w-[min(36vw,28rem)] shrink-0 flex-col justify-center border-r border-hairline bg-white px-10 xl:w-[min(32vw,26rem)] xl:px-14">
             <SectionLabel>Projects</SectionLabel>
             <h1 className="text-section mt-5 font-medium text-charcoal">
-              Built across Gujarat.
+              Selected sites in Gujarat.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-steel-dark">
-              Residential towers, commercial halls, infrastructure, and interior
-              execution — delivered with structural precision.
+              Towers, halls, surveys, and interiors we have delivered for
+              clients across the state.
             </p>
             {FilterNav}
           </div>
@@ -210,7 +211,7 @@ export function ProjectsHorizontalList({
               <div className="absolute inset-0">
                 <Image
                   src={project.coverImage}
-                  alt={`${project.title} — ${project.location}`}
+                  alt={`${project.title}, ${project.location}`}
                   fill
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   sizes="52vw"

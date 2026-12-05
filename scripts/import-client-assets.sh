@@ -237,28 +237,34 @@ if [[ -f "$TALIB_PHOTO" ]]; then
   crop_portrait "$TALIB_PHOTO" "$ROOT/public/images/team/talib-jiniya.jpg"
 fi
 
+HAKIMI_404="${HAKIMI_404:-/Users/amici/Downloads/Hakimi 404}"
+HAKIMI_504="${HAKIMI_504:-/Users/amici/Downloads/Hakimi 504 2}"
+
 resize "$PINNACLE_DATA/Bhatiyawala residence/Bhatiyawala residence/E_MKGs_HR-1.JPG" "$ROOT/public/images/projects/bhatiyawala-residence-01.jpg"
-resize "$PINNACLE_DATA/Hakimi 504/Hakimi 504/E_MKGs_HR-1.jpg" "$ROOT/public/images/projects/hakimi-504-01.jpg"
-resize "$PINNACLE_DATA/Hakimi 504/Hakimi 504/E_MKGs_HR-5.jpg" "$ROOT/public/images/projects/hakimi-tower-01.jpg"
+# Hub cover for Hakimi Tower (units 404 / 504 are separate Interior projects).
+if [[ -f "$PINNACLE_DATA/Hakimi 504/Hakimi 504/E_MKGs_HR-1.jpg" ]]; then
+  resize "$PINNACLE_DATA/Hakimi 504/Hakimi 504/E_MKGs_HR-1.jpg" "$ROOT/public/images/projects/hakimi-tower-01.jpg"
+fi
 resize "$PINNACLE_DATA/Haidery/Haidery/E_MKGs_HR-24.jpg" "$ROOT/public/images/projects/haidery-01.jpg"
 resize "$PINNACLE_DATA/Taheri hall/Taheri hall/E_MKGs_LR-8.JPG" "$ROOT/public/images/projects/taheri-hall-01.jpg"
 resize "$PINNACLE_DATA/Industrial shoots/DJI_0713.JPG" "$ROOT/public/images/projects/industrial-documentation-01.jpg"
 
-resize "$NOTIONS/MKG_5061.jpg" "$ROOT/public/images/projects/mevada-residence-01.jpg"
-resize "$NOTIONS/MKG_5076.jpg" "$ROOT/public/images/projects/samdaria-residence-01.jpg"
-resize "$NOTIONS/MKG_5108.jpg" "$ROOT/public/images/projects/richa-parag-home-01.jpg"
-resize "$NOTIONS/MKG_5121.jpg" "$ROOT/public/images/projects/jaimins-home-01.jpg"
-resize "$NOTIONS/MKG_5134.jpg" "$ROOT/public/images/projects/yukti-saurabh-home-01.jpg"
-resize "$NOTIONS/MKG_5145.jpg" "$ROOT/public/images/projects/murtaza-complex-01.jpg"
-resize "$NOTIONS/MKG_5158.jpg" "$ROOT/public/images/projects/umrethwala-residence-01.jpg"
-resize "$NOTIONS/MKG_5165.jpg" "$ROOT/public/images/projects/terraza-greens-01.jpg"
-resize "$NOTIONS/MKG_5173.jpg" "$ROOT/public/images/projects/riviera-prestige-01.jpg"
-resize "$NOTIONS/MKG_5179.jpg" "$ROOT/public/images/projects/lentin-01.jpg"
-resize "$NOTIONS/MKG_5185.jpg" "$ROOT/public/images/projects/en-greens-01.jpg"
-
 echo "Importing project galleries..."
 import_gallery "$PINNACLE_DATA/Bhatiyawala residence/Bhatiyawala residence" "bhatiyawala-residence"
-import_gallery "$PINNACLE_DATA/Hakimi 504/Hakimi 504" "hakimi-504"
+if [[ -d "$HAKIMI_404" ]]; then
+  import_gallery "$HAKIMI_404" "hakimi-404"
+  # Living room cover (sorted MKG_5108 ≈ 06 after alphabetical MKG_* import).
+  if [[ -f "$ROOT/public/images/projects/hakimi-404/06.jpg" ]]; then
+    cp "$ROOT/public/images/projects/hakimi-404/06.jpg" "$ROOT/public/images/projects/hakimi-404-01.jpg"
+  fi
+fi
+if [[ -d "$HAKIMI_504" ]]; then
+  import_gallery "$HAKIMI_504" "hakimi-504"
+  # Full living-room cover (sorted E_MKGs_HR-12 ≈ 12).
+  if [[ -f "$ROOT/public/images/projects/hakimi-504/12.jpg" ]]; then
+    cp "$ROOT/public/images/projects/hakimi-504/12.jpg" "$ROOT/public/images/projects/hakimi-504-01.jpg"
+  fi
+fi
 import_gallery "$PINNACLE_DATA/Haidery/Haidery" "haidery-tower"
 import_gallery "$PINNACLE_DATA/Taheri hall/Taheri hall" "taheri-hall"
 

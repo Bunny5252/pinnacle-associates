@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils";
 function PartnerCard({ partner }: { partner: TeamMember }) {
   if (!partner.image) return null;
 
-  const content = (
-    <>
+  return (
+    <article className="group">
       <div className="relative aspect-[4/5] overflow-hidden bg-charcoal">
         <Image
           src={partner.image}
@@ -35,28 +35,9 @@ function PartnerCard({ partner }: { partner: TeamMember }) {
         {partner.qualification ? (
           <span className="text-sm text-steel">{partner.qualification}</span>
         ) : null}
-        {partner.phone ? (
-          <span className="mt-1 text-sm text-charcoal group-hover:underline">
-            {partner.phone}
-          </span>
-        ) : null}
       </div>
-    </>
+    </article>
   );
-
-  if (partner.phoneHref) {
-    return (
-      <a
-        href={partner.phoneHref}
-        className="group block outline-none focus-visible:ring-2 focus-visible:ring-charcoal/30 focus-visible:ring-offset-2"
-        aria-label={`Call ${partner.name} at ${partner.phone}`}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return <article className="group">{content}</article>;
 }
 
 function PartnerGrid({ members }: { members: TeamMember[] }) {
@@ -79,11 +60,12 @@ export function TeamSection() {
         <Reveal>
           <SectionLabel>Leadership</SectionLabel>
           <h2 className="text-section mt-5 max-w-2xl text-charcoal">
-            Partners on every site.
+            The people on your site.
           </h2>
           <p className="mt-4 max-w-2xl text-body text-steel-dark">
-            Civil engineers who stay accountable from foundation to handover —
-            reachable directly when decisions matter.
+            Hussain and Talib lead civil delivery. Mohammad owns the structural
+            work. When a drawing meets the slab, you are talking to the team that
+            signed it.
           </p>
         </Reveal>
 

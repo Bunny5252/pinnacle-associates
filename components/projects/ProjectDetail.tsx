@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectRenderBook } from "@/components/projects/ProjectRenderBook";
 import { Container } from "@/components/site/Container";
@@ -8,6 +9,9 @@ import { SitePhoto } from "@/components/site/SitePhoto";
 import { Button } from "@/components/ui/button";
 import {
   getAdjacentProjects,
+  getChildProjects,
+  getProjectBySlug,
+  getSiblingProjects,
   type Project,
 } from "@/lib/data/projects";
 import { getRenderBook } from "@/lib/data/render-books";
@@ -18,6 +22,13 @@ type ProjectDetailProps = {
 
 export function ProjectDetail({ project }: ProjectDetailProps) {
   const { previous, next } = getAdjacentProjects(project.slug);
+  const units = getChildProjects(project.slug);
+  const isHub = units.length > 0;
+  const parent = project.parentSlug
+    ? getProjectBySlug(project.parentSlug)
+    : undefined;
+  const siblings = getSiblingProjects(project.slug);
+  const hasGallery = project.gallery.length > 0;
 
   return (
     <>
@@ -39,15 +50,50 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             <h1 className="text-section mt-3 text-charcoal">{project.title}</h1>
             <p className="mt-6 max-w-2xl text-body text-steel-dark">
               {project.description ??
-                `${project.scope} — delivered for ${project.client} in ${project.location}.`}
+                `${project.scope} for ${project.client} in ${project.location}.`}
             </p>
 
-            <div className="mt-10 md:mt-12">
-              <h2 className="text-display-md text-charcoal">Gallery</h2>
-              <div className="mt-6">
-                <ProjectGallery images={project.gallery} title={project.title} />
+            {parent ? (
+              <p className="mt-4">
+                <Link
+                  href={`/projects/${parent.slug}`}
+                  className="label-mono text-sm text-steel-dark hover:text-charcoal hover:underline"
+                >
+                  ← {parent.title}
+                </Link>
+              </p>
+            ) : null}
+
+            {isHub ? (
+              <div className="mt-10 md:mt-12">
+                <h2 className="text-display-md text-charcoal">Units</h2>
+                <p className="mt-3 max-w-xl text-sm text-steel-dark">
+                  Interior photography from flats delivered in this tower.
+                </p>
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                  {units.map((unit, index) => (
+                    <ProjectCard
+                      key={unit.slug}
+                      project={unit}
+                      index={index}
+                      aspect="4/5"
+                    />
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
+
+            {hasGallery ? (
+              <div className="mt-10 md:mt-12">
+                <h2 className="text-display-md text-charcoal">Gallery</h2>
+                <div className="mt-6">
+                  <ProjectGallery
+                    images={project.gallery}
+                    title={project.title}
+                  />
+                </div>
+              </div>
+            ) : null}
 
             <ProjectRenderBook slug={project.slug} title={project.title} />
           </div>
@@ -77,6 +123,24 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                   <dd className="mt-1 text-charcoal">{project.scope}</dd>
                 </div>
               </dl>
+
+              {siblings.length > 0 ? (
+                <div className="mt-6 border-t border-hairline pt-5">
+                  <p className="label-mono text-steel-dark">Also in tower</p>
+                  <ul className="mt-3 space-y-2">
+                    {siblings.map((sibling) => (
+                      <li key={sibling.slug}>
+                        <Link
+                          href={`/projects/${sibling.slug}`}
+                          className="text-sm font-medium text-charcoal hover:underline"
+                        >
+                          {sibling.title} →
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               {getRenderBook(project.slug) ? (
                 <Link

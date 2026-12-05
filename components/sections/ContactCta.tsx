@@ -16,8 +16,8 @@ export function ContactCta() {
             </em>
           </h2>
           <p className="mt-6 max-w-xl text-body text-steel-dark md:mt-8">
-            Share your scope and we&apos;ll typically respond within 48 hours
-            with a site visit and preliminary estimate.
+            Email us your plot and scope, or use the quote form. We will
+            arrange a site visit from the Dahod office.
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row md:mt-10">
             <Button render={<Link href="/contact" />} size="lg">

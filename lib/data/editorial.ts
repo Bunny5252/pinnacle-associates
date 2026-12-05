@@ -12,7 +12,7 @@ export type EditorialImage = {
 export const serviceImages = {
   residential: {
     src: "/images/editorial/service-residential.jpg",
-    alt: "Completed residential facade — Fakhri Villa, Dahod",
+    alt: "Completed residential facade, Fakhri Villa, Dahod",
   },
   commercial: {
     src: "/images/editorial/service-commercial.jpg",
@@ -49,7 +49,7 @@ export const processImages = {
   },
   execution: {
     src: "/images/editorial/process-execution.jpg",
-    alt: "Steel structure under active construction — execution phase",
+    alt: "Steel structure under active construction, execution phase",
   },
   handover: {
     src: "/images/editorial/process-handover.jpg",

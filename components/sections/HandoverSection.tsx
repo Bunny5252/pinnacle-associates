@@ -22,8 +22,8 @@ export function HandoverSection() {
               <em className="font-serif font-medium italic">home</em>.
             </h2>
             <p className="mt-5 max-w-md text-body text-steel-dark md:mt-6">
-              After the frame is true, the rooms still have to feel finished —
-              light, texture, and the quiet details clients live with every day.
+              After the frame is true, the rooms still have to feel finished.
+              Light, texture, and the quiet details clients live with every day.
             </p>
             <Button
               render={<Link href="/projects" />}

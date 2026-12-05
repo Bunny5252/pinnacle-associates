@@ -76,15 +76,15 @@ Swap `hero-bg.jpg` only when the cliff photo is ready — `hero-reveal.jpg` can 
 Real project entries live in [lib/data/projects.ts](lib/data/projects.ts) with `slug`, `coverImage`, and `gallery[]` paths. Team and contact data:
 
 - [lib/data/team.ts](lib/data/team.ts)
-- [lib/site.ts](lib/site.ts) — Yusuf Corner address, partner phones
+- [lib/site.ts](lib/site.ts) — Yusuf Corner address, firm email, WhatsApp
 
 ## Contact form
 
-`POST /api/quote` validates with zod, rate-limits by IP (in-memory), sanitizes input, and logs the payload server-side. Wire an email provider for production delivery.
+The quote form posts client-side to [FormSubmit](https://formsubmit.co) (`Cityinfra03@gmail.com`) so it works on static Hostinger uploads without a Next.js API. The first submission sends an activation email. Open it and click **Activate**. After that, enquiries arrive in the inbox.
 
 ## Deploy
 
-Build passes with `npm run build`. Deploy to Vercel or Netlify; set `siteConfig.url` in `lib/site.ts` to the production domain for sitemap/OG metadata.
+Build with `npm run build`. For Hostinger static hosting, upload the production output your host expects; set `siteConfig.url` in `lib/site.ts` to the live domain for sitemap/OG metadata.
 
 ## Design
 

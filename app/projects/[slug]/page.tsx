@@ -24,10 +24,10 @@ export async function generateMetadata({
     return { title: "Project not found" };
   }
 
-  const title = `${project.title} — ${project.category} in ${project.location}`;
+  const title = `${project.title} | ${project.category} in ${project.location}`;
   const description =
     project.description ??
-    `${project.title} — ${project.scope} in ${project.location} (${project.year}).`;
+    `${project.title}: ${project.scope} in ${project.location} (${project.year}).`;
   const canonical = `${siteConfig.url}/projects/${slug}`;
 
   return {

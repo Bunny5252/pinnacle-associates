@@ -10,7 +10,7 @@ import { GsapReveal, GsapRevealBatch } from "@/components/site/GsapReveal";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import { Button } from "@/components/ui/button";
 import {
-  projects,
+  getListedProjects,
   type Project,
   type ProjectFilter,
 } from "@/lib/data/projects";
@@ -32,10 +32,11 @@ export function FeaturedProjects() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
 
   const items = useMemo(() => {
+    const listed = getListedProjects();
     const base =
       activeFilter === "All"
-        ? projects
-        : projects.filter((project) => project.category === activeFilter);
+        ? listed
+        : listed.filter((project) => project.category === activeFilter);
     return base.slice(0, 6);
   }, [activeFilter]);
 
@@ -51,8 +52,7 @@ export function FeaturedProjects() {
           </div>
           <div className="flex max-w-md flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start lg:gap-6">
             <p className="text-body text-steel-dark">
-              Location and year on every delivery — project-first, not
-              brochure-first.
+              Named sites, real years, and photographs from the work itself.
             </p>
             <Button
               render={<Link href="/projects" />}

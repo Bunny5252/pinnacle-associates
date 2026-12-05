@@ -3,13 +3,13 @@ export const siteConfig = {
   tagline: "Civil Engineering Contractors",
   location: "Dahod, Gujarat",
   description:
-    "Partner-led civil engineering and construction across Gujarat — residential, commercial, and RCC from foundation to handover. Head office in Dahod.",
+    "Civil engineering and construction in Gujarat from Pinnacle Associates. Residential and commercial builds, structural RCC, and supervised delivery. Head office in Dahod since 2017.",
   url: "https://pinnacleassociates.in",
-  phone: "+91 95375 97171",
-  phoneHref: "tel:+919537597171",
-  phoneSecondary: "+91 83200 06094",
-  phoneSecondaryHref: "tel:+918320006094",
-  email: "build@pinnacleassociates.in",
+  email: "Cityinfra03@gmail.com",
+  whatsapp: {
+    display: "+91 832 000 6094",
+    e164: "918320006094",
+  },
   address: "Yusuf Corner, Godi Road, Dahod",
   addressLines: ["Yusuf Corner", "Godi Road", "Dahod, Gujarat"],
   coordinates: {
@@ -26,6 +26,12 @@ export const siteConfig = {
     google: "",
   },
 } as const;
+
+export function getWhatsAppHref(prefill?: string): string {
+  const base = `https://wa.me/${siteConfig.whatsapp.e164}`;
+  if (!prefill) return base;
+  return `${base}?text=${encodeURIComponent(prefill)}`;
+}
 
 export type NavItem = {
   label: string;

@@ -47,9 +47,9 @@ export default function TermsPage() {
             <h2 className="text-display-md text-charcoal">Quote requests</h2>
             <p className="mt-3">
               Submitting the quote form is a request for contact, not a binding
-              order. We typically aim to respond within 48 hours but do not
-              guarantee a response time. Preliminary estimates are indicative
-              until confirmed in a formal proposal or agreement.
+              order. We aim to reply promptly by email but do not guarantee a
+              response time. Preliminary estimates are indicative until
+              confirmed in a formal proposal or agreement.
             </p>
           </div>
 
@@ -120,8 +120,8 @@ export default function TermsPage() {
                 className="link-underline text-charcoal"
               >
                 {siteConfig.email}
-              </a>{" "}
-              or {siteConfig.phone}.
+              </a>
+              .
             </p>
           </div>
 

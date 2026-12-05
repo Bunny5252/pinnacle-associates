@@ -25,7 +25,7 @@ export async function generateMetadata({
     return { title: "3D documentation not found" };
   }
 
-  const title = `3D documentation — ${project.title}`;
+  const title = `3D documentation | ${project.title}`;
   const description = `Flip through 3D interior renders for ${project.title} in ${project.location}.`;
   const canonical = `${siteConfig.url}/projects/${slug}/3d-docs`;
 

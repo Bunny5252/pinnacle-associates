@@ -86,7 +86,7 @@ export function SitePhoto({
             />
             <div className="absolute inset-0 flex items-end p-4 sm:p-5">
               <span className="label-mono text-steel-dark">
-                SITE PHOTO — REPLACE
+                SITE PHOTO REPLACE
               </span>
             </div>
           </>

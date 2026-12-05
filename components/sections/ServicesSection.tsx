@@ -17,9 +17,8 @@ export function ServicesSection() {
               Construction capability across every project type.
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-steel-dark">
-              From residential handover to commercial towers and structural RCC
-              — each service is delivered with the same site discipline and
-              partner accountability.
+              Six lines of work, from villas and towers to standalone RCC,
+              renovation, supervision, and turnkey management.
             </p>
           </GsapReveal>
 

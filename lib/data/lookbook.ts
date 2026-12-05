@@ -76,7 +76,7 @@ export const lookbookRooms: LookbookRoom[] = [
   {
     id: "arrival",
     label: "Arrival",
-    caption: "Threshold and storage — wood grain, tile, quiet hardware.",
+    caption: "Threshold and storage: wood grain, tile, quiet hardware.",
     coverId: "MKG_5179",
     imageIds: ["MKG_5179", "MKG_5083"],
   },
@@ -90,7 +90,7 @@ export const lookbookRooms: LookbookRoom[] = [
   {
     id: "lounge",
     label: "Lounge",
-    caption: "A quieter corner — mural, leather, evening light.",
+    caption: "A quieter corner: mural, leather, evening light.",
     coverId: "MKG_5129",
     imageIds: ["MKG_5129", "MKG_5161", "MKG_5147"],
   },

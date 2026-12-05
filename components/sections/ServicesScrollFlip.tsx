@@ -93,6 +93,8 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
       const observer = Observer.create({
         target: section,
         type: "wheel,touch",
+        // Never block Lenis / native page scroll — only read direction for Flip.
+        preventDefault: false,
         onChangeY: (self) => {
           scrollDirRef.current = self.deltaY >= 0 ? 1 : -1;
         },
@@ -108,17 +110,17 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
         setActiveIndex(next);
       };
 
-      rows.forEach((row, index) => {
+      const rowTriggers = rows.map((row, index) =>
         ScrollTrigger.create({
           trigger: row,
           start: "top center",
           end: "bottom center",
           onEnter: () => setActive(index),
           onEnterBack: () => setActive(index),
-        });
-      });
+        })
+      );
 
-      gsap.fromTo(
+      const revealTween = gsap.fromTo(
         "[data-service-reveal]",
         { opacity: 0, y: 28 },
         {
@@ -137,6 +139,9 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
 
       return () => {
         observer.kill();
+        rowTriggers.forEach((trigger) => trigger.kill());
+        revealTween.scrollTrigger?.kill();
+        revealTween.kill();
       };
     },
     { scope: sectionRef, dependencies: [reducedMotion] }
@@ -155,9 +160,8 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
             Construction services we deliver.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
-            Residential builds, commercial towers, structural RCC, renovation,
-            site supervision, and turnkey delivery. Same partners on site across
-            every scope.
+            Pick a line below to see what we take on. Each one has a clear scope
+            and a defined way we price and run the work.
           </p>
         </div>
 

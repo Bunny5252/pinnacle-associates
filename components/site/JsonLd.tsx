@@ -10,7 +10,6 @@ export function LocalBusinessJsonLd() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    telephone: siteConfig.phone,
     email: siteConfig.email,
     foundingDate: String(siteConfig.founded),
     image: `${siteConfig.url}/images/hero/sky-plate.jpg`,
@@ -93,7 +92,7 @@ export function ProjectJsonLd({ project }: { project: Project }) {
     name: project.title,
     description:
       project.description ??
-      `${project.scope} — delivered for ${project.client} in ${project.location}.`,
+      `${project.scope} for ${project.client} in ${project.location}.`,
     dateCreated: project.year,
     image: [project.coverImage, ...project.gallery.slice(0, 4)].map((src) =>
       src.startsWith("http") ? src : `${siteConfig.url}${src}`

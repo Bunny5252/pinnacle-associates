@@ -305,20 +305,20 @@ export function FindCinematicHero() {
 
             <div className="hero-copy__text">
               <p className="md:hidden">
-                Structural precision.
+                Civil contractors
                 <br />
-                On-site accountability.
+                in Dahod.
               </p>
               <p className="em mt-1 md:hidden">
-                Foundation to
+                Drawing to
                 <br />
-                handover.
+                keys.
               </p>
               <p className="hidden md:block">
-                Structural precision. On-site accountability.
+                Civil contractors based in Dahod, Gujarat.
               </p>
               <p className="em mt-1 hidden md:block">
-                From foundation to handover.
+                From drawing set to keys.
               </p>
             </div>
 
