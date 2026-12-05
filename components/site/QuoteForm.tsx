@@ -93,19 +93,17 @@ export function QuoteForm() {
         error?: string;
       } | null;
 
-      if (!response.ok) {
+      // FormSubmit returns HTTP 200 with success:"false" for activation /
+      // origin failures — never treat status alone as delivery success.
+      const delivered =
+        payload?.success === true || payload?.success === "true";
+
+      if (!response.ok || !delivered) {
         throw new Error(
-          payload?.message ?? payload?.error ?? "Unable to send request."
+          payload?.message ??
+            payload?.error ??
+            "Unable to send request. Please try again or email us directly."
         );
-      }
-
-      const ok =
-        payload?.success === true ||
-        payload?.success === "true" ||
-        response.status === 200;
-
-      if (!ok) {
-        throw new Error(payload?.message ?? "Unable to send request.");
       }
 
       setStatus("success");
