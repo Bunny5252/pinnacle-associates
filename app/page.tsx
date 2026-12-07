@@ -9,7 +9,7 @@ import { createPageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 
 export const metadata = createPageMetadata(
-  "Civil Engineering Contractors in Gujarat",
+  "Civil Construction & Interior Execution in Gujarat",
   siteConfig.description,
   "/"
 );

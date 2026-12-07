@@ -58,7 +58,7 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
           <div>
             <h2 className="max-w-xl text-[clamp(1.75rem,3.5vw,2.25rem)] font-medium tracking-[-0.02em] leading-tight">
-              Ready to start a project?
+              Planning a project?
             </h2>
             <Link
               href="/contact"
@@ -151,7 +151,7 @@ export function SiteFooter() {
           PINNACLE
         </p>
         <p className="mt-3 text-sm font-medium tracking-[0.2em] text-white/55 uppercase">
-          Associates. Built to Endure
+          Civil construction and interior execution
         </p>
 
           <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">

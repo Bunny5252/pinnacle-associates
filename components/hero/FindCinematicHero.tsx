@@ -293,9 +293,9 @@ export function FindCinematicHero() {
           className="pointer-events-none absolute inset-0 z-[1] grid place-items-center pb-[26vh] will-change-transform sm:pb-[22vh] md:pb-[34vh] lg:pb-[38vh]"
         >
           <div className="hero-copy pointer-events-auto">
-            <div className="hero-copy__title" aria-label="Built to Endure">
+            <div className="hero-copy__title" aria-label="We build spaces that work.">
               <h1>
-                {(["Built", "to", "Endure"] as const).map((word) => (
+                {(["We", "build", "spaces."] as const).map((word) => (
                   <span key={word} className="hero-copy__word" aria-hidden>
                     <span className="hero-copy__word-inner">{word}</span>
                   </span>
@@ -305,20 +305,20 @@ export function FindCinematicHero() {
 
             <div className="hero-copy__text">
               <p className="md:hidden">
-                Civil contractors
+                Civil construction and interior execution
                 <br />
-                in Dahod.
+                in Dahod, Gujarat.
               </p>
               <p className="em mt-1 md:hidden">
-                Drawing to
+                We take projects from drawings to
                 <br />
-                keys.
+                handover.
               </p>
               <p className="hidden md:block">
-                Civil contractors based in Dahod, Gujarat.
+                Civil construction and interior execution in Dahod, Gujarat.
               </p>
               <p className="em mt-1 hidden md:block">
-                From drawing set to keys.
+                We take projects from drawings to handover.
               </p>
             </div>
 

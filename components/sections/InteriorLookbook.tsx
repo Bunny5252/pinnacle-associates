@@ -65,13 +65,26 @@ export function InteriorLookbook() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const hoverShuffleRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const stageImageIdRef = useRef(stageImageId);
+  const displayImageIdRef = useRef(displayImage.id);
+
+  stageImageIdRef.current = stageImageId;
+  displayImageIdRef.current = displayImage.id;
 
   const reducedMotion = useReducedMotion();
   const activeRoom = lookbookRooms[activeRoomIndex]!;
 
+  const stopHoverShuffle = useCallback(() => {
+    if (hoverShuffleRef.current) {
+      clearInterval(hoverShuffleRef.current);
+      hoverShuffleRef.current = null;
+    }
+  }, []);
+
   const crossfadeTo = useCallback(
     (next: LookbookImage) => {
-      if (next.id === displayImage.id) return;
+      if (next.id === displayImageIdRef.current) return;
       const wrap = stageWrapRef.current;
 
       if (reducedMotion || !wrap || fadingRef.current) {
@@ -104,7 +117,7 @@ export function InteriorLookbook() {
         },
       });
     },
-    [displayImage.id, reducedMotion]
+    [reducedMotion]
   );
 
   const selectRoom = useCallback(
@@ -116,15 +129,38 @@ export function InteriorLookbook() {
     [crossfadeTo]
   );
 
+  const startHoverShuffle = useCallback(
+    (room: LookbookRoom, index: number) => {
+      stopHoverShuffle();
+      setActiveRoomIndex(index);
+      const cover = getRoomCover(room);
+      crossfadeTo(cover);
+
+      if (reducedMotion || room.imageIds.length < 2) return;
+
+      hoverShuffleRef.current = setInterval(() => {
+        const ids = room.imageIds;
+        const current = Math.max(0, ids.indexOf(stageImageIdRef.current));
+        const nextId = ids[(current + 1) % ids.length]!;
+        const next = getLookbookImage(nextId);
+        if (next) crossfadeTo(next);
+      }, 1800);
+    },
+    [crossfadeTo, reducedMotion, stopHoverShuffle]
+  );
+
+  useEffect(() => () => stopHoverShuffle(), [stopHoverShuffle]);
+
   const cycleRoomImage = useCallback(
     (direction: 1 | -1) => {
+      stopHoverShuffle();
       const ids = activeRoom.imageIds;
       const current = Math.max(0, ids.indexOf(stageImageId));
       const nextId = ids[(current + direction + ids.length) % ids.length]!;
       const next = getLookbookImage(nextId);
       if (next) crossfadeTo(next);
     },
-    [activeRoom.imageIds, crossfadeTo, stageImageId]
+    [activeRoom.imageIds, crossfadeTo, stageImageId, stopHoverShuffle]
   );
 
   const openLightbox = useCallback(
@@ -242,10 +278,12 @@ export function InteriorLookbook() {
                 <li key={room.id}>
                   <button
                     type="button"
-                    onClick={() => selectRoom(room, index)}
-                    onMouseEnter={() => {
-                      if (!reducedMotion) selectRoom(room, index);
+                    onClick={() => {
+                      stopHoverShuffle();
+                      selectRoom(room, index);
                     }}
+                    onMouseEnter={() => startHoverShuffle(room, index)}
+                    onMouseLeave={stopHoverShuffle}
                     className={cn(
                       "group flex w-full cursor-pointer flex-col gap-1 py-5 text-left transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6",
                       active ? "bg-white/60" : "hover:bg-white/40"

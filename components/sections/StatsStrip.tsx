@@ -13,11 +13,11 @@ export function StatsStrip() {
         <GsapReveal>
           <SectionLabel>By the numbers</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-charcoal">
-            Scale you can verify.
+            A little about the team.
           </h2>
           <p className="mt-4 max-w-xl text-body text-steel-dark">
-            A compact team, nearly a decade of delivery, and a clear set of
-            service lines. The figures below are the short version.
+            We are based in Dahod and work on civil construction and interior
+            projects across Gujarat.
           </p>
         </GsapReveal>
 

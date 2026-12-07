@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "Contact Pinnacle Associates | Quote Request",
-  "Request a construction quote from Pinnacle Associates by email or form. Head office: Yusuf Corner, Godi Road, Dahod.",
+  "Contact Pinnacle Associates | Civil Construction and Interior Execution",
+  "Share your civil construction or interior execution brief with Pinnacle Associates. Head office: Yusuf Corner, Godi Road, Dahod.",
   "/contact"
 );
 
@@ -20,8 +20,8 @@ export default function ContactPage() {
       />
       <PageHero
         label="Contact"
-        title="Request a construction quote."
-        description="Share your plot location, project type, and timeline. We typically respond within 48 hours with a site visit and preliminary estimate. Head office: Yusuf Corner, Godi Road, Dahod."
+        title="Tell us about your project."
+        description="Share your location, project type, scope, and timeline. We will review the details and get back to you about the next step."
       />
       <ContactSection showMap />
     </>

@@ -122,11 +122,11 @@ export function QuoteForm() {
         <div className="border border-hairline bg-[#f1f1f1] p-8">
           <p className="label-mono text-steel-dark">Request received</p>
           <h3 className="mt-3 text-display-md font-medium text-charcoal">
-            Thanks. We have your request.
+            Thank you. Your enquiry has been received.
           </h3>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-steel-dark">
-            The team will review your scope and follow up by email about a site
-            visit and preliminary estimate.
+            We will review your project details and follow up by email about the
+            next practical step.
           </p>
           <Button
             type="button"
@@ -184,7 +184,7 @@ export function QuoteForm() {
       </div>
 
       <div>
-        <Label htmlFor="projectType">Project Type</Label>
+        <Label htmlFor="projectType">Project type</Label>
         <Controller
           name="projectType"
           control={control}
@@ -230,10 +230,10 @@ export function QuoteForm() {
       </div>
 
       <div>
-        <Label htmlFor="message">About the site</Label>
+        <Label htmlFor="message">Project brief</Label>
         <Textarea
           id="message"
-          placeholder="Location, scope, timeline, and any structural requirements."
+          placeholder="Location, civil or interior scope, timeline, and any structural requirements."
           {...register("message")}
         />
         {errors.message ? (
@@ -263,7 +263,7 @@ export function QuoteForm() {
       </p>
 
       <Button type="submit" size="lg" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending..." : "Send Request"}
+        {status === "submitting" ? "Sending..." : "Send enquiry"}
       </Button>
       <p className="text-xs text-steel-dark">
         By submitting you agree to our{" "}

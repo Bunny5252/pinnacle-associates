@@ -157,11 +157,11 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
         <div data-service-reveal>
           <SectionLabel className="text-white/45">Services</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-white">
-            Construction services we deliver.
+            What we do.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
-            Pick a line below to see what we take on. Each one has a clear scope
-            and a defined way we price and run the work.
+            We handle the main stages of a project, from foundations and RCC
+            frames to interior finishes and handover.
           </p>
         </div>
 

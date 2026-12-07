@@ -35,7 +35,7 @@ export const partners: TeamMember[] = [
     id: "mohammad-zozwala",
     name: "Mohammad Zozwala",
     role: "Structural Engineer",
-    qualification: "B.E / M.E Structures",
+    qualification: "B.E. and M.E. in Structural Engineering",
     image: "/images/team/mohammad-zozwala.jpg",
     imagePosition: "center 18%",
     cutout: false,

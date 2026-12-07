@@ -18,12 +18,12 @@ export function HandoverSection() {
               id="handover-heading"
               className="text-section mt-4 max-w-xl text-charcoal md:mt-5"
             >
-              Structure becoming a{" "}
-              <em className="font-serif font-medium italic">home</em>.
+              A finished space, ready to{" "}
+              <em className="font-serif font-medium italic">use</em>.
             </h2>
             <p className="mt-5 max-w-md text-body text-steel-dark md:mt-6">
-              After the frame is true, the rooms still have to feel finished.
-              Light, texture, and the quiet details clients live with every day.
+              We look after the interior finishes, practical details, and final
+              checks that make the space ready for everyday use.
             </p>
             <Button
               render={<Link href="/projects" />}

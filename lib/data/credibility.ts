@@ -6,5 +6,5 @@ export type CredibilityItem = {
 export const credibilityItems: CredibilityItem[] = [
   { title: "Founded 2017", detail: "Head office, Dahod" },
   { title: "Yusuf Corner office", detail: "Godi Road, Dahod" },
-  { title: "Civil + structural bench", detail: "B.Tech and M.E. credentials" },
+  { title: "Civil and structural team", detail: "B.Tech and M.E. credentials" },
   ];

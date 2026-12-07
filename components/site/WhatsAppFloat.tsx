@@ -3,7 +3,7 @@
 import { getWhatsAppHref, siteConfig } from "@/lib/site";
 
 const PREFILL =
-  "Hello Pinnacle Associates — I would like to discuss a construction project.";
+  "Hello Pinnacle Associates. I would like to discuss a construction project.";
 
 export function WhatsAppFloat() {
   return (

@@ -41,7 +41,7 @@ export function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
               <Reveal>
                 <SectionLabel>About</SectionLabel>
                 <h2 className="text-section mt-4 max-w-2xl text-charcoal">
-                  Origin, office, and the people who sign the drawings.
+                  The people and principles behind the work.
                 </h2>
               </Reveal>
             ) : null}
@@ -55,13 +55,14 @@ export function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
               >
                 <p>
                   Pinnacle Associates was founded in 2017 by B.Tech civil
-                  engineers Hussain Kaydawala and Talib Jiniya. The head office
-                  sits at Yusuf Corner on Godi Road in Dahod.
+                  engineers Hussain Kaydawala and Talib Jiniya. From the head
+                  office at Yusuf Corner on Godi Road in Dahod, the team works
+                  with residential and commercial clients across Gujarat.
                 </p>
                 <p>
-                  Mohammad Zozwala leads structural engineering. Together the
-                  three of them cover drawings, pour decisions, and finish
-                  close-out on the packages we take.
+                  Mohammad Zozwala leads structural engineering. Together, the
+                  team coordinates drawings, structural and RCC work, interior
+                  execution, quality checks, and turnkey handover.
                 </p>
               </div>
             </Reveal>

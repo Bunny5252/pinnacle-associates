@@ -15,11 +15,11 @@ export function ServicesPreview() {
         <GsapReveal>
           <SectionLabel className="text-white/45">Services</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-white">
-            Construction services we deliver.
+            What we do.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
-            Residential builds, commercial towers, structural RCC, renovation,
-            site supervision, and turnkey delivery.
+            We handle the main stages of a project, from foundations and RCC
+            frames to interior finishes and handover.
           </p>
         </GsapReveal>
 

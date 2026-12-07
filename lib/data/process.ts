@@ -11,27 +11,27 @@ export const processSteps: ProcessStep[] = [
     number: "01",
     title: "Consultation",
     description:
-      "A site visit at the project location. We review scope, access, and structure constraints, then return a preliminary estimate.",
+      "We visit the project location to review the brief, access, existing conditions, and structural requirements before preparing a preliminary estimate.",
   },
   {
     id: "planning",
     number: "02",
     title: "Planning",
     description:
-      "Final drawings, a material schedule, and a written timeline before breaking ground so scope and dates are agreed in writing.",
+      "We align drawings, material selections, interior requirements, and a written timeline so the scope and dates are clear before work begins.",
   },
   {
     id: "execution",
     number: "03",
     title: "Execution",
     description:
-      "Weekly progress updates with staged quality checks at footing, slab, and finish milestones.",
+      "Civil construction and interior execution move against agreed milestones, with progress updates and quality checks at each key stage.",
   },
   {
     id: "handover",
     number: "04",
     title: "Handover",
     description:
-      "Snag walkthrough, as-built notes where applicable, and handover documentation. Defects support continues for the agreed period.",
+      "We complete a snag walkthrough, record relevant handover details, and close the project with the agreed documentation and support period.",
   },
 ];

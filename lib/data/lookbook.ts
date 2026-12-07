@@ -1,6 +1,5 @@
 /**
- * Interior handover lookbook — one finished apartment photoset (MKG / Notions).
- * Paths populated by scripts/import-client-assets.sh → public/images/lookbook/
+ * Interior handover lookbook — curated room shuffle from delivered project photos.
  */
 
 export type LookbookImage = {
@@ -18,54 +17,101 @@ export type LookbookRoom = {
   imageIds: string[];
 };
 
-function look(id: string): string {
-  return `/images/lookbook/${id}.jpg`;
-}
-
-const LANDSCAPE = new Set(["MKG_5083", "MKG_5108", "MKG_5185"]);
-
-function img(
+function projectImg(
   id: string,
+  src: string,
   alt: string,
-  aspect?: LookbookImage["aspect"]
+  aspect: LookbookImage["aspect"] = "portrait"
 ): LookbookImage {
-  return {
-    id,
-    src: look(id),
-    alt,
-    aspect: aspect ?? (LANDSCAPE.has(id) ? "landscape" : "portrait"),
-  };
+  return { id, src, alt, aspect };
 }
 
-/** All imported stills — lightbox order. */
+/** All stills used by the room shuffle + lightbox. */
 export const lookbookImages: LookbookImage[] = [
-  img("MKG_5179", "Apartment entrance with wood door and tiled name niche"),
-  img("MKG_5083", "Bedroom corner with fluted wardrobe and wood door"),
-  img("MKG_5108", "Living room with mustard sofa and tiled coffee tables"),
-  img("MKG_5185", "Media wall with floating console and spherical floor lamp"),
-  img("MKG_5145", "Living seating with mustard and terracotta sofas"),
-  img("MKG_5151", "Living room looking toward kitchen breakfast bar"),
-  img("MKG_5129", "Lounge chair against abstract mural wall"),
-  img("MKG_5161", "Lounge reading nook with brass floor lamp"),
-  img("MKG_5147", "Living room overview with tiled tables and mural"),
-  img("MKG_5061", "Bedroom with fluted wall panels and recessed niche"),
-  img("MKG_5115", "Bedroom with terracotta headboard wall and artwork"),
-  img("MKG_5165", "Bedroom detail with textured throw and niche sculpture"),
-  img("MKG_5068", "Bedroom ambient lighting and fluted wardrobe"),
-  img("MKG_5073", "Bedroom corner with wall sconce and nightstand"),
-  img("MKG_5076", "Bedroom with mirror reflection and sheer curtains"),
-  img("MKG_5121", "Bedroom with botanical art and fluted wardrobe"),
-  img("MKG_5125", "Bedroom night lighting and tiled niche shelves"),
-  img("MKG_5134", "Bedroom with soft daylight and waffle-knit throw"),
-  img("MKG_5137", "Bedroom headboard detail with lychee styling"),
-  img("MKG_5140", "Living room coffee tables and ceramic vessels"),
-  img("MKG_5158", "Bedroom with vertical mirror and open shelving"),
-  img("MKG_5162", "Living room tiled tables close-up"),
-  img("MKG_5170", "Bedroom soft morning light through sheer curtains"),
-  img("MKG_5173", "Bedroom detail with quilted bedding"),
-  img("MKG_5175", "Bedroom ambient sconce and stone nightstand objects"),
-  img("MKG_5182", "Living room with pendant globes and grid wall panel"),
-  img("MKG_5190", "Bedroom fluted panels and recessed shelving"),
+  // Bedroom
+  projectImg(
+    "bedroom-haidery-01",
+    "/images/projects/haidery-tower/01.jpg",
+    "Bedroom with wood alcove and blue headboard"
+  ),
+  projectImg(
+    "bedroom-haidery-02",
+    "/images/projects/haidery-tower/02.jpg",
+    "Bedroom with arched bird mural and tailored bedding"
+  ),
+  projectImg(
+    "bedroom-hakimi-504-03",
+    "/images/projects/hakimi-504/03.jpg",
+    "Bedroom with wood slat wall and soft daylight"
+  ),
+  projectImg(
+    "bedroom-taheri-11",
+    "/images/projects/taheri-hall/11.jpg",
+    "Bedroom with mustard headboard and botanical mural"
+  ),
+  // Living
+  projectImg(
+    "living-haidery-07",
+    "/images/projects/haidery-tower/07.jpg",
+    "Living room with brown sofa and marble coffee table"
+  ),
+  projectImg(
+    "living-haidery-09",
+    "/images/projects/haidery-tower/09.jpg",
+    "Living media wall with shelving and floating console"
+  ),
+  projectImg(
+    "living-hakimi-404-05",
+    "/images/projects/hakimi-404/05.jpg",
+    "Living room with mustard sofa and tiled tables"
+  ),
+  projectImg(
+    "living-hakimi-504-01",
+    "/images/projects/hakimi-504/01.jpg",
+    "Living room with green chair and arched doorway"
+  ),
+  projectImg(
+    "living-hakimi-504-11",
+    "/images/projects/hakimi-504/11.jpg",
+    "Living room with cream sectional and arched feature wall"
+  ),
+  projectImg(
+    "living-hakimi-504-12",
+    "/images/projects/hakimi-504/12.jpg",
+    "Living seating with green armchair and track lighting"
+  ),
+  // Entrance
+  projectImg(
+    "entrance-hakimi-404-16",
+    "/images/projects/hakimi-404/16.jpg",
+    "Apartment entrance with wood door and tiled name niche"
+  ),
+  // Kitchen
+  projectImg(
+    "kitchen-bhatiyawala-18",
+    "/images/projects/bhatiyawala-residence/18.jpg",
+    "Kitchen with blue cabinetry and herringbone backsplash"
+  ),
+  projectImg(
+    "kitchen-bhatiyawala-19",
+    "/images/projects/bhatiyawala-residence/19.jpg",
+    "Kitchen with sage cabinets and wooden breakfast bar"
+  ),
+  projectImg(
+    "kitchen-hakimi-404-01",
+    "/images/projects/hakimi-404/01.jpg",
+    "Kitchen with sage cabinets and window light"
+  ),
+  projectImg(
+    "kitchen-hakimi-404-02",
+    "/images/projects/hakimi-404/02.jpg",
+    "Kitchen overview with cooktop and glass cabinets"
+  ),
+  projectImg(
+    "kitchen-taheri-08",
+    "/images/projects/taheri-hall/08.jpg",
+    "Kitchen with blue cabinets and black chimney hood"
+  ),
 ];
 
 export const lookbookById: Record<string, LookbookImage> = Object.fromEntries(
@@ -74,36 +120,56 @@ export const lookbookById: Record<string, LookbookImage> = Object.fromEntries(
 
 export const lookbookRooms: LookbookRoom[] = [
   {
-    id: "arrival",
-    label: "Arrival",
-    caption: "Threshold and storage: wood grain, tile, quiet hardware.",
-    coverId: "MKG_5179",
-    imageIds: ["MKG_5179", "MKG_5083"],
+    id: "bedroom",
+    label: "Bedroom",
+    caption:
+      "Soft textures, layered lighting, and tailored storage for everyday comfort.",
+    coverId: "bedroom-haidery-01",
+    imageIds: [
+      "bedroom-haidery-01",
+      "bedroom-haidery-02",
+      "bedroom-hakimi-504-03",
+      "bedroom-taheri-11",
+    ],
   },
   {
     id: "living",
     label: "Living",
     caption: "Seating, light, and the geometry of custom tables.",
-    coverId: "MKG_5108",
-    imageIds: ["MKG_5108", "MKG_5185", "MKG_5145", "MKG_5151"],
+    coverId: "living-hakimi-404-05",
+    imageIds: [
+      "living-hakimi-404-05",
+      "living-haidery-07",
+      "living-haidery-09",
+      "living-hakimi-504-01",
+      "living-hakimi-504-11",
+      "living-hakimi-504-12",
+    ],
   },
   {
-    id: "lounge",
-    label: "Lounge",
-    caption: "A quieter corner: mural, leather, evening light.",
-    coverId: "MKG_5129",
-    imageIds: ["MKG_5129", "MKG_5161", "MKG_5147"],
+    id: "entrance",
+    label: "Entrance",
+    caption: "First impression at the door: wood, tile, and a finished threshold.",
+    coverId: "entrance-hakimi-404-16",
+    imageIds: ["entrance-hakimi-404-16"],
   },
   {
-    id: "sleep",
-    label: "Sleep",
-    caption: "Fluted panels, soft textiles, niches for the everyday.",
-    coverId: "MKG_5061",
-    imageIds: ["MKG_5061", "MKG_5115", "MKG_5165"],
+    id: "kitchen",
+    label: "Kitchen",
+    caption:
+      "Warm cabinetry, a practical breakfast bar, and a clean connection to the living area.",
+    coverId: "kitchen-bhatiyawala-18",
+    imageIds: [
+      "kitchen-bhatiyawala-18",
+      "kitchen-bhatiyawala-19",
+      "kitchen-hakimi-404-01",
+      "kitchen-hakimi-404-02",
+      "kitchen-taheri-08",
+    ],
   },
 ];
 
-/** Stage / room carousel — curated 12. */
+/** Stage / room carousel order follows room groups. */
 export const lookbookStageIds: string[] = lookbookRooms.flatMap(
   (room) => room.imageIds
 );

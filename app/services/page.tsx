@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "Construction Services | Residential, Commercial & RCC",
-  "Residential construction, commercial projects, structural RCC, renovation, site supervision, and turnkey management from Pinnacle Associates.",
+  "Civil Construction and Interior Services | Pinnacle Associates",
+  "Civil construction, structural and RCC work, interior execution, renovation, site supervision, and turnkey handover from Pinnacle Associates.",
   "/services"
 );
 
@@ -20,8 +20,8 @@ export default function ServicesPage() {
       />
       <PageHero
         label="Services"
-        title="What we take on."
-        description="Six service lines with clear scope. Tell us the package you need and we will price the work before excavation starts."
+        title="Construction and interiors, handled together."
+        description="We handle the main stages of a project, from foundations and RCC frames to interior finishes and handover."
       />
       <ServicesScrollFlip hideCta />
     </>
