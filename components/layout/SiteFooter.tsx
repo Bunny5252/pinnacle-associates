@@ -1,12 +1,53 @@
 "use client";
 
 import Link from "next/link";
+import type { ComponentType, SVGProps } from "react";
 
 import { Container } from "@/components/site/Container";
 import { scrollPageToTop } from "@/lib/lenis-control";
-import { footerNavItems, getActiveSocialLinks, siteConfig } from "@/lib/site";
+import {
+  footerNavItems,
+  getFooterSocialLinks,
+  siteConfig,
+  type SocialLink,
+} from "@/lib/site";
+
+function InstagramIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.75" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+    </svg>
+  );
+}
+
+function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M6.94 8.5H3.75V20h3.19V8.5zM5.34 4a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7zM20.25 20h-3.18v-5.6c0-1.33-.48-2.24-1.68-2.24-.92 0-1.46.62-1.7 1.21-.09.22-.11.52-.11.83V20H10.4s.04-9.55 0-10.54h3.18v1.49c.42-.65 1.18-1.58 2.87-1.58 2.1 0 3.8 1.37 3.8 4.32V20z" />
+    </svg>
+  );
+}
+
+const socialIcons: Partial<
+  Record<SocialLink["id"], ComponentType<SVGProps<SVGSVGElement>>>
+> = {
+  instagram: InstagramIcon,
+  linkedin: LinkedinIcon,
+};
 
 export function SiteFooter() {
+  const socialLinks = getFooterSocialLinks();
+
   function scrollTop() {
     scrollPageToTop({ immediate: false, duration: 1.35, resetHero: false });
   }
@@ -65,20 +106,42 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            {getActiveSocialLinks().length > 0 ? (
-              <ul className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium text-white/70">
-                {getActiveSocialLinks().map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-underline inline-flex min-h-11 items-center hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+            {socialLinks.length > 0 ? (
+              <ul className="flex flex-wrap items-center gap-3">
+                {socialLinks.map((item) => {
+                  const Icon = socialIcons[item.id];
+                  const iconClass =
+                    "inline-flex size-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors";
+                  const content = Icon ? (
+                    <Icon className="size-5" aria-hidden />
+                  ) : (
+                    <span className="text-xs font-medium">{item.label}</span>
+                  );
+
+                  return (
+                    <li key={item.id}>
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={item.label}
+                          className={`${iconClass} hover:border-white hover:text-white`}
+                        >
+                          {content}
+                        </a>
+                      ) : (
+                        <span
+                          aria-label={`${item.label} coming soon`}
+                          title={`${item.label} coming soon`}
+                          className={`${iconClass} cursor-default opacity-55`}
+                        >
+                          {content}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
           </div>

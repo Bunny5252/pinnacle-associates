@@ -19,9 +19,10 @@ export const siteConfig = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=Yusuf+Corner,+Godi+Road,+Dahod,+Gujarat&output=embed",
   founded: 2017,
-  /** Real profile URLs only — empty until client provides them. */
+  /** Real profile URLs only — leave empty until the client has a live page. */
   social: {
-    instagram: "",
+    instagram: "https://www.instagram.com/_pinnacleassociates_/",
+    /** Paste company LinkedIn URL when the page is live. */
     linkedin: "",
     google: "",
   },
@@ -54,13 +55,37 @@ export const footerNavItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function getActiveSocialLinks(): { label: string; href: string }[] {
-  const entries: { label: string; href: string; url: string }[] = [
-    { label: "Instagram", href: siteConfig.social.instagram, url: siteConfig.social.instagram },
-    { label: "LinkedIn", href: siteConfig.social.linkedin, url: siteConfig.social.linkedin },
-    { label: "Google", href: siteConfig.social.google, url: siteConfig.social.google },
+export type SocialLink = {
+  id: "instagram" | "linkedin" | "google";
+  label: string;
+  href: string;
+};
+
+export function getActiveSocialLinks(): SocialLink[] {
+  return getFooterSocialLinks().filter((item) => item.href.length > 0);
+}
+
+/** Instagram + LinkedIn always shown in footer; link when URL is set. */
+export function getFooterSocialLinks(): SocialLink[] {
+  return [
+    {
+      id: "instagram",
+      label: "Instagram",
+      href: siteConfig.social.instagram,
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      href: siteConfig.social.linkedin,
+    },
+    ...(siteConfig.social.google
+      ? [
+          {
+            id: "google" as const,
+            label: "Google",
+            href: siteConfig.social.google,
+          },
+        ]
+      : []),
   ];
-  return entries
-    .filter((item) => item.url.length > 0)
-    .map(({ label, href }) => ({ label, href }));
 }
