@@ -60,12 +60,12 @@ export function TeamSection() {
         <Reveal>
           <SectionLabel>Leadership</SectionLabel>
           <h2 className="text-section mt-5 max-w-2xl text-charcoal">
-            The people on your site.
+            Faces you meet on site.
           </h2>
           <p className="mt-4 max-w-2xl text-body text-steel-dark">
-            Hussain and Talib lead civil delivery. Mohammad owns the structural
-            work. When a drawing meets the slab, you are talking to the team that
-            signed it.
+            Hussain and Talib lead civil delivery. Mohammad owns structure.
+            When a drawing meets the slab, you speak with the people who signed
+            it.
           </p>
         </Reveal>
 

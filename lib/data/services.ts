@@ -12,7 +12,7 @@ export const services: ServiceItem[] = [
     number: "S/01",
     title: "Residential Construction",
     description:
-      "Homes and villas delivered from excavation through structural and RCC work, MEP coordination, interior finishes, and final checks.",
+      "Homes and villas from excavation through RCC, MEP coordination, finishes, and a clean snag close-out.",
     indent: false,
   },
   {
@@ -20,7 +20,7 @@ export const services: ServiceItem[] = [
     number: "S/02",
     title: "Commercial Construction",
     description:
-      "Shops, halls, and multi-storey buildings with coordinated structural frames, floor plates, finishes, and site delivery.",
+      "Shops, halls, and multi-storey buildings with coordinated frames, floor plates, and a fixed site programme.",
     indent: true,
   },
   {
@@ -28,7 +28,7 @@ export const services: ServiceItem[] = [
     number: "S/03",
     title: "Structural and RCC Work",
     description:
-      "Footings, columns, slabs, and retaining work, planned and checked at each critical stage.",
+      "Footings, columns, slabs, and retaining work, checked at each critical pour.",
     indent: true,
   },
   {
@@ -36,7 +36,7 @@ export const services: ServiceItem[] = [
     number: "S/04",
     title: "Renovation and Interior Retrofit",
     description:
-      "Structural strengthening, layout changes, and interior upgrades for existing buildings, assessed on site before pricing.",
+      "Strengthening, layout changes, and interior upgrades assessed on site before pricing.",
     indent: false,
   },
   {
@@ -44,7 +44,7 @@ export const services: ServiceItem[] = [
     number: "S/05",
     title: "Site Supervision",
     description:
-      "Site presence, labour and material coordination, and quality checks aligned with drawings and agreed milestones.",
+      "Daily presence, labour and material coordination, and checks against drawings.",
     indent: true,
   },
   {
@@ -52,7 +52,7 @@ export const services: ServiceItem[] = [
     number: "S/06",
     title: "Turnkey Handover",
     description:
-      "Planning, procurement, civil construction, interior execution, and turnkey handover through one coordinated team.",
+      "Planning, procurement, construction, and interiors under one coordinated team.",
     indent: true,
   },
 ];

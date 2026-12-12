@@ -10,18 +10,18 @@ export const stats: StatItem[] = [
     value: 3,
     title: "Engineers on the roster",
     description:
-      "Two civil founders and one structural specialist covering design coordination and site decisions.",
+      "Two civil founders and one structural specialist at the table for drawings and site calls.",
   },
   {
     value: 9,
-    title: "Years of delivery",
+    title: "Years on the ground",
     description:
-      "Operating from Dahod since 2017, with work across residential and structural packages in Gujarat.",
+      "Local sites since 2017 — homes, towers, and interior packages delivered end to end.",
   },
   {
     value: 6,
     title: "Service lines",
     description:
-      "Residential, commercial, RCC, renovation, supervision, and turnkey management.",
+      "Residential, commercial, RCC, renovation, supervision, and turnkey handover.",
   },
 ];

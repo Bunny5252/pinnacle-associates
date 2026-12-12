@@ -122,8 +122,7 @@ export const lookbookRooms: LookbookRoom[] = [
   {
     id: "bedroom",
     label: "Bedroom",
-    caption:
-      "Soft textures, layered lighting, and tailored storage for everyday comfort.",
+    caption: "Quiet rest. Soft light. Storage that works every day.",
     coverId: "bedroom-haidery-01",
     imageIds: [
       "bedroom-haidery-01",
@@ -135,7 +134,7 @@ export const lookbookRooms: LookbookRoom[] = [
   {
     id: "living",
     label: "Living",
-    caption: "Seating, light, and the geometry of custom tables.",
+    caption: "Where the house gathers: seating, light, and calm surfaces.",
     coverId: "living-hakimi-404-05",
     imageIds: [
       "living-hakimi-404-05",
@@ -149,15 +148,14 @@ export const lookbookRooms: LookbookRoom[] = [
   {
     id: "entrance",
     label: "Entrance",
-    caption: "First impression at the door: wood, tile, and a finished threshold.",
+    caption: "The first surface you touch: wood, tile, and a finished threshold.",
     coverId: "entrance-hakimi-404-16",
     imageIds: ["entrance-hakimi-404-16"],
   },
   {
     id: "kitchen",
     label: "Kitchen",
-    caption:
-      "Warm cabinetry, a practical breakfast bar, and a clean connection to the living area.",
+    caption: "Warm cabinets, a useful bar, and a clean link to living.",
     coverId: "kitchen-bhatiyawala-18",
     imageIds: [
       "kitchen-bhatiyawala-18",

@@ -1,9 +1,9 @@
 export const siteConfig = {
   name: "Pinnacle Associates",
-  tagline: "Civil construction and interior execution",
+  tagline: "Built to endure.",
   location: "Dahod, Gujarat",
   description:
-    "Pinnacle Associates is a civil construction and interior execution firm based in Dahod. Since 2017, we have helped residential and commercial clients take their projects from an initial idea to a finished space.",
+    "Pinnacle Associates builds residential and commercial spaces in Dahod, Gujarat. Since 2017 — civil construction, interiors, and a team that stays with the work through handover.",
   url: "https://pinnacleassociates.in",
   email: "Cityinfra03@gmail.com",
   whatsapp: {

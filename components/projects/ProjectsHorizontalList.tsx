@@ -8,6 +8,8 @@ import { useMemo, useRef, useState, type FocusEvent } from "react";
 import { Container } from "@/components/site/Container";
 import { SectionLabel } from "@/components/site/SectionLabel";
 import {
+  formatProjectCardLocation,
+  formatProjectCardMeta,
   getListedProjects,
   projectFilterLabel,
   projectFilters,
@@ -143,14 +145,16 @@ export function ProjectsHorizontalList({
         <Container className="section-space">
           <SectionLabel>Projects</SectionLabel>
           <h1 className="text-section mt-5 font-medium text-charcoal">
-            Selected sites in Gujarat.
+            Work, carefully delivered.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-steel-dark">
-            Filter by category. Open a project for photographs, year, and location.
+            Filter by category. Open a project for photographs, year, and place.
           </p>
           {FilterNav}
           <ul className="mt-10 space-y-8">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project) => {
+              const place = formatProjectCardLocation(project.location);
+              return (
               <li key={project.slug}>
                 <Link
                   href={`/projects/${project.slug}`}
@@ -159,7 +163,11 @@ export function ProjectsHorizontalList({
                   <div className="relative aspect-[4/5] overflow-hidden border border-hairline bg-charcoal">
                     <Image
                       src={project.coverImage}
-                      alt={`${project.title}, ${project.location}`}
+                      alt={
+                        place
+                          ? `${project.title}, ${place}`
+                          : project.title
+                      }
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       sizes="(max-width: 1024px) 100vw, 40vw"
@@ -171,12 +179,13 @@ export function ProjectsHorizontalList({
                     </h2>
                     <p className="label-mono text-steel-dark">{project.year}</p>
                   </div>
-                  <p className="label-mono mt-1 text-steel-dark">
-                    {project.location}
-                  </p>
+                  {place ? (
+                    <p className="label-mono mt-1 text-steel-dark">{place}</p>
+                  ) : null}
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </Container>
       </div>
@@ -192,11 +201,10 @@ export function ProjectsHorizontalList({
           <div className="flex h-full w-[min(36vw,28rem)] shrink-0 flex-col justify-center border-r border-hairline bg-white px-10 xl:w-[min(32vw,26rem)] xl:px-14">
             <SectionLabel>Projects</SectionLabel>
             <h1 className="text-section mt-5 font-medium text-charcoal">
-              Selected sites in Gujarat.
+              Work, carefully delivered.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-steel-dark">
-              Towers, halls, surveys, and interiors we have delivered for
-              clients across the state.
+              Towers, halls, surveys, and interiors — named sites and years.
             </p>
             {FilterNav}
           </div>
@@ -223,7 +231,7 @@ export function ProjectsHorizontalList({
               </div>
               <div className="relative z-10 p-8 xl:p-10">
                 <p className="label-mono text-white/70">
-                  {project.location} · {project.year}
+                  {formatProjectCardMeta(project)}
                 </p>
                 <h2 className="mt-2 text-3xl font-medium tracking-[-0.03em] text-white xl:text-4xl">
                   {project.title}

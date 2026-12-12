@@ -68,7 +68,7 @@ export const projects: Project[] = [
     client: "Bhatiyawala Family",
     scope: "Private residence, full build",
     description:
-      "A private residence in Dahod for the Bhatiyawala Family, completed in 2023. The package covered excavation, RCC frame, finishes, and a documented snag close-out.",
+      "A private residence for the Bhatiyawala Family, completed in 2023. The package covered excavation, RCC frame, finishes, and a documented snag close-out.",
     coverImage: cover("bhatiyawala-residence-01.jpg"),
     gallery: gallery("bhatiyawala-residence", "bhatiyawala-residence-01.jpg", 22),
     pdfRender: "/documents/bhatiyawala-residence.pdf",
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     client: "Hakimi Group",
     scope: "Residential tower, interior units",
     description:
-      "Hakimi Tower in Dahod for the Hakimi Group. Open a flat below for the interior photography from units 404 and 504. Structure documentation and the 3D render set live on this tower page.",
+      "Hakimi Tower for the Hakimi Group. Open a flat below for the interior photography from units 404 and 504. Structure documentation and the 3D render set live on this tower page.",
     coverImage: cover("hakimi-tower-01.jpg"),
     gallery: [],
     pdfRender: "/documents/hakimi-tower-dahod.pdf",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
     client: "Hakimi Group",
     scope: "Flat interior fit-out",
     description:
-      "Flat 404 in Hakimi Tower, Dahod. Warm living spaces, kitchen adjacency, and finished bedrooms photographed after interior fit-out for the Hakimi Group.",
+      "Flat 404 in Hakimi Tower. Warm living spaces, kitchen adjacency, and finished bedrooms photographed after interior fit-out for the Hakimi Group.",
     coverImage: cover("hakimi-404-01.jpg"),
     gallery: gallery("hakimi-404", "hakimi-404-01.jpg", 27),
     featured: true,
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     client: "Hakimi Group",
     scope: "Flat interior fit-out",
     description:
-      "Flat 504 in Hakimi Tower, Dahod. Neutral living rooms, arched feature walls, and bedroom joinery from the interior package delivered for the Hakimi Group.",
+      "Flat 504 in Hakimi Tower. Neutral living rooms, arched feature walls, and bedroom joinery from the interior package delivered for the Hakimi Group.",
     coverImage: cover("hakimi-504-01.jpg"),
     gallery: gallery("hakimi-504", "hakimi-504-01.jpg", 18),
     featured: true,
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     client: "Haidery Developers",
     scope: "Residential tower, RCC structure",
     description:
-      "Haidery Tower in Dahod for Haidery Developers (2024). The focus was RCC structure: pour inspections, floor construction, and weekly progress tracking against the programme.",
+      "Haidery Tower for Haidery Developers (2024). The focus was RCC structure: pour inspections, floor construction, and weekly progress tracking against the programme.",
     coverImage: cover("haidery-01.jpg"),
     gallery: gallery("haidery-tower", "haidery-01.jpg", 11),
     pdfRender: "/documents/haidery-tower-dahod.pdf",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     client: "Taheri Trust",
     scope: "Hall residence, fit-out",
     description:
-      "Taheri Hall in Dahod for Taheri Trust (2022). Structural coordination, construction, and finishes for a hall residence package with accompanying 3D documentation.",
+      "Taheri Hall for Taheri Trust (2022). Structural coordination, construction, and finishes for a hall residence package with accompanying 3D documentation.",
     coverImage: cover("taheri-hall-01.jpg"),
     gallery: gallery("taheri-hall", "taheri-hall-01.jpg", 16),
     pdfRender: "/documents/taheri-hall-residence.pdf",
@@ -171,7 +171,7 @@ export const projects: Project[] = [
     client: "Confidential",
     scope: "Drone survey, site documentation",
     description:
-      "Aerial survey and site documentation for a confidential industrial client in the Dahod region (2024). Stills capture frame progress and site conditions for the project record.",
+      "Aerial survey and site documentation for a confidential industrial client (2024). Stills capture frame progress and site conditions for the project record.",
     coverImage: cover("industrial-documentation-01.jpg"),
     gallery: gallery(
       "industrial-documentation",
@@ -198,6 +198,29 @@ export const projects: Project[] = [
     gridClass: "",
   },
 ];
+
+/** Home market — omit from dense grid chips so every card does not repeat the city. */
+const HOME_CITY = "Dahod";
+
+/** Card/list chip location; full `project.location` stays on detail pages. */
+export function formatProjectCardLocation(location: string): string | null {
+  const trimmed = location.trim();
+  if (!trimmed || trimmed === HOME_CITY) return null;
+  if (trimmed === `${HOME_CITY} Region`) return "Regional site";
+  const suffix = `, ${HOME_CITY}`;
+  if (trimmed.endsWith(suffix)) {
+    const withoutCity = trimmed.slice(0, -suffix.length).trim();
+    return withoutCity || null;
+  }
+  return trimmed;
+}
+
+export function formatProjectCardMeta(
+  project: Pick<Project, "location" | "year">
+): string {
+  const loc = formatProjectCardLocation(project.location);
+  return loc ? `${loc} · ${project.year}` : project.year;
+}
 
 export function isProjectListed(project: Project): boolean {
   return project.listed !== false;

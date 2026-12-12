@@ -17,12 +17,11 @@ export function ContactSection({ showMap = false }: ContactSectionProps) {
             <Reveal>
               <SectionLabel>Contact</SectionLabel>
               <h2 className="text-section mt-5">
-                Tell us about your project.
+                Request a site visit.
               </h2>
               <p className="mt-5 max-w-md text-body text-steel-dark">
-                Tell us where the project is, what you need, and when you would
-                like to begin. This gives us enough context to discuss the work
-                with you properly.
+                Use the form or email. Include plot location, project type, and
+                your preferred timeline.
               </p>
             </Reveal>
 

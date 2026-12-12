@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "Our Process | Planning to Turnkey Handover",
-  "A four-stage process for civil construction, interior execution, and turnkey handover, from the first discussion through completion.",
+  "How We Work | Consultation to Handover",
+  "Four stages: consultation, planning, execution, and handover. Written scope before ground breaks.",
   "/process"
 );
 
@@ -20,8 +20,8 @@ export default function ProcessPage() {
       />
       <PageHero
         label="Process"
-        title="How we work."
-        description="We move through consultation, planning, execution, and handover so the work and decisions stay clear at each stage."
+        title="How a project moves."
+        description="Consultation, planning, execution, handover. Each stage has a clear output before the next begins."
       />
       <ProcessSection />
     </>

@@ -24,7 +24,7 @@ export function ProcessSection() {
         <GsapReveal>
           <SectionLabel className="text-white/45">Process</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-white">
-            How we work.
+            From first visit to keys.
           </h2>
         </GsapReveal>
 

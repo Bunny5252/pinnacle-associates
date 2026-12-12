@@ -47,12 +47,12 @@ export function FeaturedProjects() {
           <div className="max-w-2xl">
             <SectionLabel>Projects</SectionLabel>
             <h2 className="text-section mt-4 text-charcoal md:mt-5">
-              Selected work across Gujarat.
+              Work, carefully delivered.
             </h2>
           </div>
           <div className="flex max-w-md flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start lg:gap-6">
             <p className="text-body text-steel-dark">
-              Named sites, real years, and photographs from the work itself.
+              Named sites and years, with photographs from the build itself.
             </p>
             <Button
               render={<Link href="/projects" />}

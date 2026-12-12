@@ -12,7 +12,7 @@ export function IndustrialStrip() {
         <Reveal>
           <SectionLabel className="text-off-white/70">On site</SectionLabel>
           <h2 className="text-section mt-4 max-w-2xl text-off-white">
-            Scale documented from the air and on the ground.
+            The work, seen from above and on the ground.
           </h2>
         </Reveal>
 

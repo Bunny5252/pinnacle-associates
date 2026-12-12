@@ -3,7 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/site/Reveal";
 import { SitePhoto } from "@/components/site/SitePhoto";
-import type { Project } from "@/lib/data/projects";
+import {
+  formatProjectCardMeta,
+  type Project,
+} from "@/lib/data/projects";
 import { cn } from "@/lib/utils";
 
 type ProjectCardProps = {
@@ -50,7 +53,7 @@ export function ProjectCard({
         />
         <div className="absolute inset-x-0 bottom-0 p-4 md:p-5">
           <p className="label-mono text-white/70">
-            {project.location} · {project.year}
+            {formatProjectCardMeta(project)}
           </p>
           <h3 className="mt-1.5 text-lg font-medium tracking-[-0.02em] text-white md:text-xl">
             {project.title}
@@ -90,7 +93,7 @@ export function ProjectCard({
             {project.title}
           </h3>
           <p className="label-mono mt-2 text-steel-dark">
-            {project.location} · {project.year}
+            {formatProjectCardMeta(project)}
           </p>
           <p className="mt-2 max-h-none overflow-visible text-sm text-steel-dark opacity-100 md:mt-2 md:max-h-0 md:overflow-hidden md:opacity-0 md:transition-all md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:mt-3 md:group-hover:max-h-20 md:group-hover:opacity-100">
             {project.scope}

@@ -6,8 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "About Pinnacle Associates | Civil Construction and Interior Execution",
-  "Pinnacle Associates is a civil construction and interior execution firm based in Dahod. Meet the team behind the work.",
+  "About Pinnacle Associates | Dahod Civil & Interiors",
+  "A Dahod civil construction and interiors firm since 2017. Meet the engineers behind the work.",
   "/about"
 );
 
@@ -22,8 +22,8 @@ export default function AboutPage() {
       />
       <PageHero
         label="About"
-        title="Construction and interiors, handled together."
-        description="Founded in 2017, Pinnacle Associates works on civil construction, structural and RCC work, interior execution, and turnkey handover from its Dahod office."
+        title="A Dahod firm built around civil engineering."
+        description="Founded in 2017 at Yusuf Corner. Homes, towers, and interiors delivered by engineers who stay on the work."
       />
       <AboutSection showHeader={false} />
       <TeamSection />

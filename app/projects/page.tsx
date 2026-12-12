@@ -3,8 +3,8 @@ import { BreadcrumbJsonLd } from "@/components/site/JsonLd";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata(
-  "Construction Projects across Gujarat",
-  "Residential, commercial, infrastructure, and interior projects delivered by Pinnacle Associates across Gujarat.",
+  "Projects across Gujarat | Pinnacle Associates",
+  "Homes, towers, halls, and interiors delivered by Pinnacle Associates across Gujarat.",
   "/projects"
 );
 
