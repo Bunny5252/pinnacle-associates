@@ -244,6 +244,10 @@
     overflow: hidden;
   }
 
+  .hero-copy__word--desktop {
+    display: none;
+  }
+
   .hero-copy__word-inner {
     position: relative;
     display: inline-block;
@@ -285,6 +289,14 @@
     .hero-copy__text {
       margin-top: 1rem;
     }
+
+    .hero-copy__word--mobile {
+      display: none;
+    }
+
+    .hero-copy__word--desktop {
+      display: inline-block;
+    }
   }
 
   /* FIND-style icon slot — fixed box so the trailing arrow doesn't skew optical center */
@@ -318,9 +330,18 @@
       flex-wrap: nowrap;
       align-items: center;
       gap: 0;
-      line-height: 1.08;
+      font-size: clamp(1.7rem, 7.4vw, 2.15rem);
+      line-height: 1.05;
       letter-spacing: -0.03em;
       max-width: 100%;
+    }
+
+    .hero-copy__text {
+      margin-top: 0.85rem;
+    }
+
+    .hero-copy__actions {
+      margin-top: 1.35rem;
     }
 
     .hero-copy__word {

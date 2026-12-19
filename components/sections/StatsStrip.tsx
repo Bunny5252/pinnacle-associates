@@ -9,7 +9,7 @@ import { stats } from "@/lib/data/stats";
 export function StatsStrip() {
   return (
     <section className="bg-white">
-      <Container className="section-space">
+      <Container className="pt-5 pb-16 md:pt-8 md:pb-[6.5rem]">
         <GsapReveal>
           <SectionLabel>By the numbers</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-charcoal">
