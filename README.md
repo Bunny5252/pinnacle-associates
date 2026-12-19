@@ -43,7 +43,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Run the import script after updating files in:
 
-- `/Users/amici/Downloads/Pinnacle Data` — project folders, industrial shoots, 3D PDFs
+- `/Users/amici/Downloads/Pinnacle Data` — project folders and 3D PDFs
+- `/Users/amici/Downloads/Industrial shoots` — industrial drone stills
 - `/Users/amici/Downloads/Notions 3by2` — interior photography
 - Partner photos and hero video paths are configured in `scripts/import-client-assets.sh`
 

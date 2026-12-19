@@ -1,6 +1,7 @@
 export type ProjectCategory =
   | "Residential"
   | "Commercial"
+  | "Industrial"
   | "Infrastructure"
   | "Interior";
 
@@ -28,11 +29,11 @@ export type Project = {
   parentSlug?: string;
 };
 
-/** Commercial kept in the category union for later; hidden from filters until assets exist. */
+/** Commercial and Infrastructure kept in the category union for later; hidden from filters until assets exist. */
 export const projectFilters: ProjectFilter[] = [
   "All",
   "Residential",
-  "Infrastructure",
+  "Industrial",
   "Interior",
 ];
 
@@ -163,19 +164,20 @@ export const projects: Project[] = [
     gridClass: "",
   },
   {
-    slug: "industrial-documentation",
-    title: "Industrial Documentation",
-    category: "Infrastructure",
+    slug: "industrial-projects",
+    title: "Industrial Projects",
+    category: "Industrial",
     location: "Dahod Region",
     year: "2024",
     client: "Confidential",
-    scope: "Drone survey, site documentation",
+    scope: "Industrial shed, drone survey, site documentation",
     description:
-      "Aerial survey and site documentation for a confidential industrial client (2024). Stills capture frame progress and site conditions for the project record.",
-    coverImage: cover("industrial-documentation-01.jpg"),
+      "Drone survey and site documentation for a confidential industrial client (2024). The record covers the steel frame, the finished shed, rooftop solar, and site conditions from first structure through handover.",
+    coverImage: cover("industrial-projects-01.jpg"),
     gallery: gallery(
       "industrial-documentation",
-      "industrial-documentation-01.jpg"
+      "industrial-projects-01.jpg",
+      17
     ),
     featured: false,
     aspect: "16/9",

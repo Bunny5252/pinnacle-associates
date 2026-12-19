@@ -3,6 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PINNACLE_DATA="/Users/amici/Downloads/Pinnacle Data"
+INDUSTRIAL_SHOOTS="/Users/amici/Downloads/Industrial shoots"
 NOTIONS="/Users/amici/Downloads/Notions 3by2"
 FIND_WOBLO="/Users/amici/Downloads/find-real-estate-purchase-rent-or-sell-commercial-and-residential-real-estate.assets.Woblo"
 # Full walkthrough (portrait) — preferred for handover film trim
@@ -247,7 +248,8 @@ if [[ -f "$PINNACLE_DATA/Hakimi 504/Hakimi 504/E_MKGs_HR-1.jpg" ]]; then
 fi
 resize "$PINNACLE_DATA/Haidery/Haidery/E_MKGs_HR-24.jpg" "$ROOT/public/images/projects/haidery-01.jpg"
 resize "$PINNACLE_DATA/Taheri hall/Taheri hall/E_MKGs_LR-8.JPG" "$ROOT/public/images/projects/taheri-hall-01.jpg"
-resize "$PINNACLE_DATA/Industrial shoots/DJI_0713.JPG" "$ROOT/public/images/projects/industrial-documentation-01.jpg"
+resize "$INDUSTRIAL_SHOOTS/DJI_0744.JPG" "$ROOT/public/images/projects/industrial-projects-01.jpg"
+cp "$ROOT/public/images/projects/industrial-projects-01.jpg" "$ROOT/public/images/projects/industrial-documentation-01.jpg"
 
 echo "Importing project galleries..."
 import_gallery "$PINNACLE_DATA/Bhatiyawala residence/Bhatiyawala residence" "bhatiyawala-residence"
@@ -268,12 +270,63 @@ fi
 import_gallery "$PINNACLE_DATA/Haidery/Haidery" "haidery-tower"
 import_gallery "$PINNACLE_DATA/Taheri hall/Taheri hall" "taheri-hall"
 
+# Finished shed first, then frame progress, then solar roofs from the same shoot.
+INDUSTRIAL_GALLERY=(
+  DJI_0744.JPG
+  DJI_0743.JPG
+  DJI_0742.JPG
+  DJI_0745.JPG
+  DJI_0713.JPG
+  DJI_0715.JPG
+  DJI_0718.JPG
+  DJI_0722.JPG
+  DJI_0729.JPG
+  DJI_0731.JPG
+  DJI_0732.JPG
+  DJI_0735.JPG
+  DJI_0736.JPG
+  DJI_0738.JPG
+  DJI_0746.JPG
+  DJI_0749.JPG
+  DJI_0751.JPG
+)
+INDUSTRIAL_STRIP=(
+  DJI_0744.JPG
+  DJI_0743.JPG
+  DJI_0742.JPG
+  DJI_0745.JPG
+  DJI_0713.JPG
+  DJI_0715.JPG
+  DJI_0746.JPG
+  DJI_0729.JPG
+)
+
+industrial_gallery_dir="$ROOT/public/images/projects/industrial-documentation"
+rm -rf "$industrial_gallery_dir"
+mkdir -p "$industrial_gallery_dir"
 industrial_index=1
-while IFS= read -r file; do
-  resize "$file" "$ROOT/public/images/industrial/industrial-$(printf '%02d' "$industrial_index").jpg"
+for file in "${INDUSTRIAL_GALLERY[@]}"; do
+  src="$INDUSTRIAL_SHOOTS/$file"
+  if [[ ! -f "$src" ]]; then
+    echo "ERROR missing industrial still: $src" >&2
+    exit 1
+  fi
+  resize "$src" "$industrial_gallery_dir/$(printf '%02d' "$industrial_index").jpg"
   industrial_index=$((industrial_index + 1))
-  [[ $industrial_index -gt 8 ]] && break
-done < <(find "$PINNACLE_DATA/Industrial shoots" -maxdepth 1 -iname "*.jpg" | sort)
+done
+echo "  gallery industrial-documentation: $((industrial_index - 1)) images"
+
+industrial_index=1
+for file in "${INDUSTRIAL_STRIP[@]}"; do
+  src="$INDUSTRIAL_SHOOTS/$file"
+  if [[ ! -f "$src" ]]; then
+    echo "ERROR missing industrial strip still: $src" >&2
+    exit 1
+  fi
+  resize "$src" "$ROOT/public/images/industrial/industrial-$(printf '%02d' "$industrial_index").jpg"
+  industrial_index=$((industrial_index + 1))
+done
+echo "  industrial strip: $((industrial_index - 1)) images"
 
 cp "$PINNACLE_DATA/3d's/Bhatiyawala Residence.pdf" "$ROOT/public/documents/bhatiyawala-residence.pdf" 2>/dev/null || true
 if [[ -f "$PINNACLE_DATA/3d's/2025_08_24_Hakimi Tower_Dahod.pdf" ]]; then

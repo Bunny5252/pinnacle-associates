@@ -204,7 +204,7 @@ export function ProjectsHorizontalList({
               Work, carefully delivered.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-steel-dark">
-              Towers, halls, surveys, and interiors — named sites and years.
+              Towers, halls, industrial sheds, and interiors — named sites and years.
             </p>
             {FilterNav}
           </div>

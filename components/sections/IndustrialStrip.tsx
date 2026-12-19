@@ -10,9 +10,9 @@ export function IndustrialStrip() {
     <section className="border-y border-hairline bg-charcoal">
       <Container className="section-space">
         <Reveal>
-          <SectionLabel className="text-off-white/70">On site</SectionLabel>
+          <SectionLabel className="text-off-white/70">Industrial</SectionLabel>
           <h2 className="text-section mt-4 max-w-2xl text-off-white">
-            The work, seen from above and on the ground.
+            Industrial sheds, frames, and rooftops, photographed on site.
           </h2>
         </Reveal>
 
@@ -22,7 +22,7 @@ export function IndustrialStrip() {
               <div className="relative h-48 w-72 overflow-hidden border border-hairline/30 sm:h-56 sm:w-80">
                 <Image
                   src={src}
-                  alt={`On-site construction documentation, image ${index + 1}`}
+                  alt={`Industrial site photography, image ${index + 1}`}
                   fill
                   className="object-cover"
                   sizes="320px"
