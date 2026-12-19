@@ -139,7 +139,7 @@ export function ProjectsHorizontalList({
   );
 
   return (
-    <section ref={sectionRef} className="page-offset bg-white">
+    <section ref={sectionRef} className="page-offset bg-ivory">
       {/* Mobile / tablet — vertical */}
       <div className="lg:hidden">
         <Container className="section-space">
@@ -198,7 +198,7 @@ export function ProjectsHorizontalList({
           role="region"
           aria-label="Project gallery"
         >
-          <div className="flex h-full w-[min(36vw,28rem)] shrink-0 flex-col justify-center border-r border-hairline bg-white px-10 xl:w-[min(32vw,26rem)] xl:px-14">
+          <div className="flex h-full w-[min(36vw,28rem)] shrink-0 flex-col justify-center border-r border-hairline bg-ivory px-10 xl:w-[min(32vw,26rem)] xl:px-14">
             <SectionLabel>Projects</SectionLabel>
             <h1 className="text-section mt-5 font-medium text-charcoal">
               Work, carefully delivered.
@@ -225,7 +225,7 @@ export function ProjectsHorizontalList({
                   sizes="52vw"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#151717]/80 via-[#151717]/20 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#191D1A]/80 via-[#191D1A]/20 to-transparent"
                   aria-hidden
                 />
               </div>

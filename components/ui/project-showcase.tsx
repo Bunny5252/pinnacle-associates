@@ -79,7 +79,7 @@ export function ProjectShowcase({
       ) : null}
 
       {/* Mobile / tablet: sticky image so photos are not hover-only */}
-      <div className="sticky top-20 z-10 mb-8 bg-[#151717] pb-2 md:hidden">
+      <div className="sticky top-20 z-10 mb-8 bg-[#191D1A] pb-2 md:hidden">
         <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#383a3a] bg-[#1a1c1c]">
           <Image
             key={active.image}
@@ -137,7 +137,7 @@ export function ProjectShowcase({
         <div
           ref={previewRef}
           className={cn(
-            "pointer-events-none absolute top-0 left-0 z-20 hidden h-56 w-72 overflow-hidden border border-white/15 bg-[#151717] shadow-[0_24px_60px_rgba(0,0,0,0.45)] md:block",
+            "pointer-events-none absolute top-0 left-0 z-20 hidden h-56 w-72 overflow-hidden border border-white/15 bg-[#191D1A] shadow-[0_24px_60px_rgba(0,0,0,0.45)] md:block",
             "transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
             previewVisible ? "opacity-100" : "opacity-0"
           )}

@@ -10,7 +10,7 @@ type ContactSectionProps = {
 
 export function ContactSection({ showMap = false }: ContactSectionProps) {
   return (
-    <section className="bg-white text-charcoal">
+    <section className="bg-ivory text-charcoal">
       <Container className="section-space">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">

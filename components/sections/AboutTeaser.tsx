@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/site/SectionLabel";
 
 export function AboutTeaser() {
   return (
-    <section className="relative z-10 bg-white">
+    <section className="relative z-10 bg-sage">
       <Container className="pt-6 pb-5 md:pt-10 md:pb-8">
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
@@ -13,7 +13,7 @@ export function AboutTeaser() {
             <h2 className="text-section mt-4 max-w-xl text-charcoal">
               We&apos;ve been building in Dahod since 2017.
             </h2>
-            <div className="mt-5 max-w-xl space-y-4 text-body text-steel-dark md:mt-6">
+            <div className="mt-5 max-w-xl space-y-4 text-body text-olive md:mt-6">
               <p>
                 We&apos;re a team of three engineers. Sometimes we start with an
                 empty plot, as we did for the Bhatiyawala family. We built their

@@ -9,22 +9,36 @@ import { Button } from "@/components/ui/button";
 
 export function HandoverSection() {
   return (
-    <section className="bg-concrete-warm" aria-labelledby="handover-heading">
+    <section className="bg-sage" aria-labelledby="handover-heading">
       <Container className="section-space">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <GsapReveal className="lg:col-span-5">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,598px)] lg:gap-14 xl:gap-16">
+          <GsapReveal className="max-w-xl">
             <SectionLabel>Handover</SectionLabel>
             <h2
               id="handover-heading"
-              className="text-section mt-4 max-w-xl text-charcoal md:mt-5"
+              className="text-section mt-4 text-charcoal md:mt-5"
             >
               Rooms that feel{" "}
               <em className="font-serif font-medium italic">finished</em>.
             </h2>
-            <p className="mt-5 max-w-md text-body text-steel-dark md:mt-6">
-              Light, texture, and the quiet details clients notice once the
-              keys change hands.
-            </p>
+            <div className="mt-5 space-y-4 text-body text-olive md:mt-6">
+              <p>
+                The last stretch is quieter than the pour, and just as visible.
+                We check the light, the joinery, the tile lines, and the small
+                things a family notices on the first evening in the room.
+              </p>
+              <p>
+                At Hakimi Tower we fitted two flats, including the arched
+                feature walls and bedroom woodwork in 504. The film here is a
+                short walk through a living room after that kind of interior
+                work.
+              </p>
+              <p>
+                Before the keys change hands we walk the snags with the client,
+                leave a note of what is done, and stay available for the agreed
+                defects period.
+              </p>
+            </div>
             <Button
               render={<Link href="/projects" />}
               variant="default"
@@ -35,7 +49,7 @@ export function HandoverSection() {
             </Button>
           </GsapReveal>
 
-          <GsapReveal delay={80} className="lg:col-span-7 lg:flex lg:justify-end">
+          <GsapReveal delay={80} className="w-full lg:justify-self-end">
             <HandoverFilm />
           </GsapReveal>
         </div>

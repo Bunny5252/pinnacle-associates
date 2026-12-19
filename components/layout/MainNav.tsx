@@ -37,8 +37,8 @@ export function MainNav({
               "link-underline cursor-pointer text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               light
                 ? isActive
-                  ? "text-[#151717]"
-                  : "text-[#151717]/70 hover:text-[#151717]"
+                  ? "text-[#191D1A]"
+                  : "text-[#191D1A]/70 hover:text-[#191D1A]"
                 : isActive
                   ? "text-white"
                   : "text-white/75 hover:text-white"
@@ -54,8 +54,8 @@ export function MainNav({
         size="sm"
         className={
           light
-            ? "bg-[#151717] text-white hover:bg-[#151717]/90"
-            : "border-white/30 bg-white text-[#151717] hover:bg-white/90"
+            ? "bg-[#191D1A] text-white hover:bg-[#191D1A]/90"
+            : "border-white/30 bg-[#F5F4EF] text-[#191D1A] hover:bg-white/90"
         }
       >
         Get a Quote

@@ -2,25 +2,16 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useId, useState } from "react";
 
 import { Container } from "@/components/site/Container";
-import { SectionLabel } from "@/components/site/SectionLabel";
 import { Button } from "@/components/ui/button";
-import {
-  Flip,
-  gsap,
-  Observer,
-  registerGsap,
-  ScrollTrigger,
-  useGSAP,
-} from "@/lib/gsap/register";
-import { useReducedMotion } from "@/lib/gsap/useReducedMotion";
 import {
   serviceImages,
   type ServiceImageId,
 } from "@/lib/data/editorial";
 import { services } from "@/lib/data/services";
+import { useReducedMotion } from "@/lib/gsap/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 function imageForService(id: string) {
@@ -36,220 +27,97 @@ type ServicesScrollFlipProps = {
 };
 
 export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const pendingFlipRef = useRef<ReturnType<typeof Flip.getState> | null>(null);
-  const activeIndexRef = useRef(0);
-  const scrollDirRef = useRef<1 | -1>(1);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const headingId = useId();
   const reducedMotion = useReducedMotion();
-
-  const activeService = services[activeIndex] ?? services[0]!;
-  const activeImage = imageForService(activeService.id);
-  const prevImage = imageForService(
-    services[Math.max(0, activeIndex - 1)]?.id ?? activeService.id
-  );
-  const nextImage = imageForService(
-    services[Math.min(services.length - 1, activeIndex + 1)]?.id ??
-      activeService.id
-  );
-
-  useLayoutEffect(() => {
-    const state = pendingFlipRef.current;
-    const stage = stageRef.current;
-    if (!state || !stage || reducedMotion) {
-      pendingFlipRef.current = null;
-      return;
-    }
-
-    Flip.from(state, {
-      duration: scrollDirRef.current > 0 ? 0.7 : 0.55,
-      ease: scrollDirRef.current > 0 ? "power2.inOut" : "power3.out",
-      absolute: true,
-      scale: true,
-      onEnter: (elements) => {
-        gsap.fromTo(
-          elements,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.35, ease: "power2.out" }
-        );
-      },
-    });
-    pendingFlipRef.current = null;
-  }, [activeIndex, reducedMotion]);
-
-  useGSAP(
-    () => {
-      registerGsap();
-      const section = sectionRef.current;
-      if (!section || reducedMotion) return;
-
-      const rows = gsap.utils.toArray<HTMLElement>(
-        "[data-service-row]",
-        section
-      );
-      if (!rows.length) return;
-
-      const observer = Observer.create({
-        target: section,
-        type: "wheel,touch",
-        // Never block Lenis / native page scroll — only read direction for Flip.
-        preventDefault: false,
-        onChangeY: (self) => {
-          scrollDirRef.current = self.deltaY >= 0 ? 1 : -1;
-        },
-      });
-
-      const setActive = (index: number) => {
-        if (index === activeIndexRef.current) return;
-        const next = Math.max(0, Math.min(services.length - 1, index));
-        if (stageRef.current) {
-          pendingFlipRef.current = Flip.getState(stageRef.current);
-        }
-        activeIndexRef.current = next;
-        setActiveIndex(next);
-      };
-
-      const rowTriggers = rows.map((row, index) =>
-        ScrollTrigger.create({
-          trigger: row,
-          start: "top center",
-          end: "bottom center",
-          onEnter: () => setActive(index),
-          onEnterBack: () => setActive(index),
-        })
-      );
-
-      const revealTween = gsap.fromTo(
-        "[data-service-reveal]",
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.06,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      return () => {
-        observer.kill();
-        rowTriggers.forEach((trigger) => trigger.kill());
-        revealTween.scrollTrigger?.kill();
-        revealTween.kill();
-      };
-    },
-    { scope: sectionRef, dependencies: [reducedMotion] }
-  );
+  const [openId, setOpenId] = useState(services[0]?.id ?? "");
 
   return (
     <section
-      ref={sectionRef}
-      className="bg-[#151717] text-white"
+      className="bg-sage text-charcoal"
       aria-label="Services"
+      aria-labelledby={headingId}
     >
       <Container className="section-space">
-        <div data-service-reveal>
-          <SectionLabel className="text-white/45">Services</SectionLabel>
-          <h2 className="text-section mt-5 max-w-3xl text-white">
-            What we take on.
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/55">
-            Six lines of work. Each one priced and run with a clear scope.
-          </p>
-        </div>
+        <h2
+          id={headingId}
+          className="font-serif text-[clamp(2.25rem,5vw,3.75rem)] font-medium italic leading-[1.05] tracking-[-0.03em] text-charcoal"
+        >
+          Our services
+        </h2>
 
-        <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,28rem)] lg:items-start lg:gap-14">
-          <div className="divide-y divide-[#383a3a] border-y border-[#383a3a]">
-            {services.map((service, index) => (
+        <div className="mt-10 flex flex-col md:mt-14">
+          {services.map((service, index) => {
+            const expanded = openId === service.id;
+            const image = imageForService(service.id);
+            const panelId = `service-panel-${service.id}`;
+            const number = String(index + 1).padStart(2, "0");
+
+            return (
               <article
                 key={service.id}
-                data-service-row
-                data-service-reveal
                 className={cn(
-                  "grid gap-3 py-8 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:grid-cols-[5rem_1fr] sm:gap-8 lg:py-10",
-                  index === activeIndex ? "bg-[#1a1c1c]" : "bg-transparent"
+                  "bg-sage",
+                  index > 0 &&
+                    "shadow-[0_-18px_36px_rgba(25,29,26,0.08)]"
                 )}
               >
-                <p
+                <h3>
+                  <button
+                    type="button"
+                    className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 py-6 text-left md:gap-8 md:py-8"
+                    aria-expanded={expanded}
+                    aria-controls={panelId}
+                    onClick={() =>
+                      setOpenId((current) =>
+                        current === service.id ? current : service.id
+                      )
+                    }
+                  >
+                    <span className="font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-none text-numeral">
+                      {number}
+                    </span>
+                    <span className="min-w-0 text-xl font-medium tracking-[-0.02em] text-charcoal md:text-3xl">
+                      {service.title}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="font-serif text-2xl text-charcoal md:text-3xl"
+                    >
+                      {expanded ? "↓" : "→"}
+                    </span>
+                  </button>
+                </h3>
+
+                <div
+                  id={panelId}
+                  hidden={!expanded}
                   className={cn(
-                    "label-mono",
-                    index === activeIndex ? "text-white/70" : "text-white/40"
+                    "grid gap-5 pb-8 md:grid-cols-[minmax(0,1fr)_minmax(12rem,22rem)] md:items-start md:gap-10 md:pb-10",
+                    !reducedMotion && "transition-opacity duration-300"
                   )}
                 >
-                  {service.number}
-                </p>
-                <div>
-                  <h3
-                    className={cn(
-                      "text-xl font-medium tracking-[-0.02em] md:text-2xl",
-                      index === activeIndex ? "text-white" : "text-white/85"
-                    )}
-                  >
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 md:text-base">
+                  <div className="relative order-1 aspect-[4/3] w-full overflow-hidden bg-ivory md:order-2 md:aspect-[5/4]">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 22rem"
+                      className="object-cover"
+                      priority={index === 0}
+                    />
+                  </div>
+                  <p className="order-2 max-w-2xl text-base leading-relaxed text-olive md:order-1 md:pl-[calc(clamp(2.5rem,6vw,4.5rem)+1.5rem)] md:text-lg">
                     {service.description}
                   </p>
                 </div>
               </article>
-            ))}
-          </div>
-
-          <div className="lg:sticky lg:top-28">
-            <div
-              ref={stageRef}
-              className="relative aspect-[4/5] w-full overflow-hidden border border-[#383a3a] bg-[#1a1c1c]"
-            >
-              <Image
-                key={activeImage.src}
-                src={activeImage.src}
-                alt={activeImage.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 28rem"
-                className="object-cover"
-                priority={activeIndex === 0}
-              />
-              {/* Preload neighbors so scroll flips do not flash empty */}
-              {prevImage.src !== activeImage.src ? (
-                <Image
-                  src={prevImage.src}
-                  alt=""
-                  width={1}
-                  height={1}
-                  className="pointer-events-none absolute size-px opacity-0"
-                  aria-hidden
-                />
-              ) : null}
-              {nextImage.src !== activeImage.src &&
-              nextImage.src !== prevImage.src ? (
-                <Image
-                  src={nextImage.src}
-                  alt=""
-                  width={1}
-                  height={1}
-                  className="pointer-events-none absolute size-px opacity-0"
-                  aria-hidden
-                />
-              ) : null}
-            </div>
-            <p className="label-mono mt-4 text-white/40">
-              {activeService.number} · {activeService.title}
-            </p>
-          </div>
+            );
+          })}
         </div>
 
         {!hideCta ? (
-          <div className="mt-12" data-service-reveal>
-            <Button
-              render={<Link href="/services" />}
-              className="border-white/40 bg-transparent text-white hover:bg-white hover:text-[#151717]"
-            >
+          <div className="mt-10 md:mt-12">
+            <Button render={<Link href="/services" />} variant="darkOutline">
               View all services
             </Button>
           </div>

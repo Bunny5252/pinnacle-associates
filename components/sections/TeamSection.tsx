@@ -55,7 +55,7 @@ function PartnerGrid({ members }: { members: TeamMember[] }) {
 
 export function TeamSection() {
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative overflow-hidden bg-ivory">
       <Container className="py-12 md:py-16">
         <Reveal>
           <SectionLabel>Leadership</SectionLabel>

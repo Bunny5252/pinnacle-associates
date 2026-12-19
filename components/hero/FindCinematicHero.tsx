@@ -313,7 +313,7 @@ export function FindCinematicHero() {
             <div className="hero-copy__actions">
               <Link
                 href="/about"
-                className="group/button btn-text-roll hero-cta inline-flex h-12 max-w-full items-center justify-center gap-2.5 rounded-full bg-[#151717] px-6 text-sm font-medium text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02] md:h-14 md:px-8 md:text-base"
+                className="group/button btn-text-roll hero-cta inline-flex h-12 max-w-full items-center justify-center gap-2.5 rounded-full bg-[#191D1A] px-6 text-sm font-medium text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02] md:h-14 md:px-8 md:text-base"
               >
                 <span className="hero-cta__icon hero-cta__icon--spacer hidden md:flex" aria-hidden />
                 <span className="btn-text-roll-inner">

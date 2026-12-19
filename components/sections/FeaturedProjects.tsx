@@ -41,7 +41,7 @@ export function FeaturedProjects() {
   }, [activeFilter]);
 
   return (
-    <section className="bg-white">
+    <section className="bg-ivory">
       <Container className="section-space">
         <GsapReveal className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div className="max-w-2xl">
@@ -51,7 +51,7 @@ export function FeaturedProjects() {
             </h2>
           </div>
           <div className="flex max-w-md flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:flex-col lg:items-start lg:gap-6">
-            <p className="text-body text-steel-dark">
+            <p className="text-body text-olive">
               Named sites and years, with photographs from the build itself.
             </p>
             <Button
@@ -77,6 +77,7 @@ export function FeaturedProjects() {
           className="mt-8 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-3 md:mt-12 md:grid-cols-12 md:gap-4"
         >
           {items.map((project, index) => {
+            const single = items.length === 1;
             const slot = mosaic[index] ?? mosaic[mosaic.length - 1]!;
             return (
               <ProjectCard
@@ -85,8 +86,8 @@ export function FeaturedProjects() {
                 index={index}
                 batchReveal
                 variant="panel"
-                aspect={slot.aspect}
-                className={slot.className}
+                aspect={single ? "16/9" : slot.aspect}
+                className={single ? "md:col-span-12" : slot.className}
               />
             );
           })}

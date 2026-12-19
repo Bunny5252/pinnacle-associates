@@ -17,7 +17,7 @@ export default function TermsPage() {
         title="Terms of Use"
         description="Conditions for using this website and submitting enquiries."
       />
-      <section className="bg-white text-charcoal">
+      <section className="bg-ivory text-charcoal">
         <Container className="section-space max-w-3xl space-y-10 text-base leading-relaxed text-steel-dark">
           <p>
             These terms govern your use of {siteConfig.url.replace(/^https?:\/\//, "")}{" "}

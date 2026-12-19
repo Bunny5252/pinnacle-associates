@@ -119,7 +119,7 @@ export function QuoteForm() {
   if (status === "success") {
     return (
       <div aria-live="polite" aria-atomic="true">
-        <div className="border border-hairline bg-[#f1f1f1] p-8">
+        <div className="border border-hairline bg-sage p-8">
           <p className="label-mono text-steel-dark">Request received</p>
           <h3 className="mt-3 text-display-md font-medium text-charcoal">
             Thank you. Your enquiry has been received.
@@ -202,7 +202,7 @@ export function QuoteForm() {
               >
                 <SelectValue placeholder="Select project type" />
               </SelectTrigger>
-              <SelectContent className="rounded-none border-hairline bg-white text-charcoal shadow-lg ring-0">
+              <SelectContent className="rounded-none border-hairline bg-ivory text-charcoal shadow-lg ring-0">
                 {projectTypes.map((type) => (
                   <SelectItem key={type} value={type}>
                     {type}

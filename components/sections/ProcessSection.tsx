@@ -19,7 +19,7 @@ export function ProcessSection() {
   });
 
   return (
-    <section id="process" className="bg-[#151717] text-white">
+    <section id="process" className="bg-[#191D1A] text-white">
       <Container className="section-space">
         <GsapReveal>
           <SectionLabel className="text-white/45">Process</SectionLabel>

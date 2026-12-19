@@ -54,41 +54,39 @@ export function HandoverFilm({ className }: HandoverFilmProps) {
     <div
       ref={rootRef}
       className={cn(
-        "relative mx-auto w-full max-w-[22rem] overflow-hidden bg-[#151717] md:mx-0 md:max-h-[78vh] md:max-w-[26rem]",
+        "relative mx-auto aspect-[598/478] w-full max-w-[598px] overflow-hidden bg-[#191D1A] md:mx-0 lg:w-[598px]",
         className
       )}
     >
-      <div className="relative aspect-[9/16] w-full">
-        {reducedMotion ? (
-          <Image
-            src={siteImages.handoverPoster}
-            alt="Finished interior at handover, living room still"
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 90vw, 26rem"
-            priority={false}
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="absolute inset-0 size-full object-cover"
-            poster={siteImages.handoverPoster}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Walkthrough of a finished interior at handover"
-          >
-            <source src={siteImages.handoverVideo} type="video/mp4" />
-          </video>
-        )}
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151717]/50 via-transparent to-transparent"
-          aria-hidden
+      {reducedMotion ? (
+        <Image
+          src={siteImages.handoverPoster}
+          alt="Finished interior at handover, living room still"
+          fill
+          className="object-cover"
+          sizes="(max-width: 768px) 100vw, 598px"
+          priority={false}
         />
-      </div>
-      <p className="label-mono absolute bottom-4 left-4 text-white/55">
-        Film · 9:16
+      ) : (
+        <video
+          ref={videoRef}
+          className="absolute inset-0 size-full object-cover object-center"
+          poster={siteImages.handoverVideoPoster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Walkthrough of a finished interior at handover"
+        >
+          <source src={siteImages.handoverVideo} type="video/mp4" />
+        </video>
+      )}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D1A]/50 via-transparent to-transparent"
+        aria-hidden
+      />
+      <p className="label-mono absolute bottom-4 left-4 text-white/70">
+        
       </p>
     </div>
   );

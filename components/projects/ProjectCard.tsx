@@ -46,7 +46,7 @@ export function ProjectCard({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
           className="h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] [&>div]:h-full [&>div]:border-0"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151717]/75 via-[#151717]/15 to-transparent opacity-80 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D1A]/75 via-[#191D1A]/15 to-transparent opacity-80 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-95" />
         <ArrowUpRight
           aria-hidden
           className="absolute top-4 right-4 size-5 text-white/90 drop-shadow transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -79,7 +79,7 @@ export function ProjectCard({
             scrim={false}
             className="transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] [&>div]:border-0"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#151717]/55 via-transparent to-transparent opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:opacity-0 md:group-hover:opacity-100" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D1A]/55 via-transparent to-transparent opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:opacity-0 md:group-hover:opacity-100" />
           <ArrowUpRight
             aria-hidden
             className="absolute top-4 right-4 size-5 text-white drop-shadow transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

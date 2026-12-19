@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         title="Privacy Policy"
         description="How we handle information you share with us."
       />
-      <section className="bg-white text-charcoal">
+      <section className="bg-ivory text-charcoal">
         <Container className="section-space max-w-3xl space-y-10 text-base leading-relaxed text-steel-dark">
           <p>
             Pinnacle Associates (&ldquo;we&rdquo;, &ldquo;us&rdquo;), a civil

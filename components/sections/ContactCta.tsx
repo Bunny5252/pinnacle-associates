@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export function ContactCta() {
   return (
-    <section className="bg-white">
+    <section className="bg-ivory">
       <Container className="section-space-lg">
         <GsapReveal className="max-w-5xl">
           <h2 className="text-section text-charcoal">
@@ -15,7 +15,7 @@ export function ContactCta() {
               Let&apos;s talk site.
             </em>
           </h2>
-          <p className="mt-6 max-w-xl text-body text-steel-dark md:mt-8">
+          <p className="mt-6 max-w-xl text-body text-olive md:mt-8">
             Send the location, scope, and timeline. We will reply about a visit
             and the next practical step.
           </p>

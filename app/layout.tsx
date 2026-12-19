@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#151717",
+  themeColor: "#191D1A",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,7 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrument.variable} ${lora.variable} h-full`}
     >
       <body
-        className={`${instrument.className} min-h-full bg-white font-sans text-charcoal antialiased`}
+        className={`${instrument.className} min-h-full bg-ivory font-sans text-charcoal antialiased`}
       >
         <LocalBusinessJsonLd />
         <a

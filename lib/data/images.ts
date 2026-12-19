@@ -19,6 +19,7 @@ export const siteImages = {
   aboutSecondary: "/images/about/about-secondary.jpg",
   handoverVideo: "/video/handover.mp4",
   handoverPoster: "/video/handover-poster.jpg",
+  handoverVideoPoster: "/video/handover-video-poster.jpg",
 } as const;
 
 export const industrialImages = [

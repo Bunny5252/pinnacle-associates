@@ -23,7 +23,7 @@ export function ProjectRenderBookPage({
   if (!book || book.pages.length === 0) return null;
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] overflow-x-clip bg-[#f1f1f1]">
+    <div className="min-h-[calc(100vh-5rem)] overflow-x-clip bg-ivory">
       <Container className="overflow-x-clip py-10 md:py-14">
         <Link
           href={`/projects/${slug}`}

@@ -27,7 +27,7 @@ function StageFrame({
     <button
       type="button"
       onClick={(event) => onOpen(event.currentTarget)}
-      className="group relative block w-full cursor-zoom-in overflow-hidden border border-hairline bg-white text-left"
+      className="group relative block w-full cursor-zoom-in overflow-hidden border border-hairline bg-ivory text-left"
       aria-label={`Open gallery: ${image.alt}`}
     >
       <div
@@ -256,7 +256,7 @@ export function InteriorLookbook() {
                 className="object-cover"
                 sizes="128px"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-[#151717]/55 px-2 py-2 text-left">
+              <span className="absolute inset-x-0 bottom-0 bg-[#191D1A]/55 px-2 py-2 text-left">
                 <span className="label-mono text-[0.65rem] text-white/90">
                   {String(index + 1).padStart(2, "0")} · {room.label}
                 </span>
@@ -286,7 +286,7 @@ export function InteriorLookbook() {
                     onMouseLeave={stopHoverShuffle}
                     className={cn(
                       "group flex w-full cursor-pointer flex-col gap-1 py-5 text-left transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6",
-                      active ? "bg-white/60" : "hover:bg-white/40"
+                      active ? "bg-ivory/60" : "hover:bg-ivory/40"
                     )}
                     aria-current={active ? "true" : undefined}
                   >
@@ -339,7 +339,7 @@ export function InteriorLookbook() {
                 type="button"
                 onClick={() => cycleRoomImage(-1)}
                 aria-label="Previous photo in room"
-                className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-white"
+                className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-ivory"
               >
                 ←
               </button>
@@ -347,7 +347,7 @@ export function InteriorLookbook() {
                 type="button"
                 onClick={() => cycleRoomImage(1)}
                 aria-label="Next photo in room"
-                className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-white"
+                className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-ivory"
               >
                 →
               </button>
@@ -383,7 +383,7 @@ export function InteriorLookbook() {
                   lookbookImages.length
               );
             }}
-            className="absolute left-4 top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10"
+            className="absolute left-4 top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 text-white hover:bg-ivory/10"
           >
             ←
           </button>
@@ -395,7 +395,7 @@ export function InteriorLookbook() {
               event.stopPropagation();
               setLightboxIndex((lightboxIndex + 1) % lookbookImages.length);
             }}
-            className="absolute right-4 top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 text-white hover:bg-white/10 md:right-20"
+            className="absolute right-4 top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 text-white hover:bg-ivory/10 md:right-20"
           >
             →
           </button>

@@ -10,7 +10,7 @@ export function ServicesPreview() {
   const preview = services.slice(0, 3);
 
   return (
-    <section className="bg-[#151717] text-white">
+    <section className="bg-[#191D1A] text-white">
       <Container className="section-space">
         <GsapReveal>
           <SectionLabel className="text-white/45">Services</SectionLabel>
@@ -52,7 +52,7 @@ export function ServicesPreview() {
         <GsapReveal className="mt-12" delay={120}>
           <Button
             render={<Link href="/services" />}
-            className="border-white/40 bg-transparent text-white hover:bg-white hover:text-[#151717]"
+            className="border-white/40 bg-transparent text-white hover:bg-ivory hover:text-[#191D1A]"
           >
             All services
           </Button>

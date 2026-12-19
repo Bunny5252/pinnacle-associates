@@ -12,16 +12,21 @@
   --font-display: var(--font-instrument);
   --font-heading: var(--font-instrument);
   --font-serif: var(--font-lora);
-  --color-near-black: #151717;
-  --color-charcoal: #151717;
-  --color-steel: #b3b3b3;
-  --color-steel-dark: rgba(21, 23, 23, 0.65);
-  --color-concrete-warm: #f1f1f1;
-  --color-concrete-soft: #ffffff;
-  --color-off-white: #ffffff;
-  --color-rust: #151717;
-  --color-hairline: rgba(21, 23, 23, 0.12);
-  --color-ink-muted: rgba(21, 23, 23, 0.5);
+  --color-near-black: #191d1a;
+  --color-charcoal: #191d1a;
+  --color-steel: #858f82;
+  --color-steel-dark: #505b50;
+  --color-concrete-warm: #dde3db;
+  --color-concrete-soft: #f5f4ef;
+  --color-off-white: #f5f4ef;
+  --color-rust: #191d1a;
+  --color-hairline: rgba(25, 29, 26, 0.12);
+  --color-ink-muted: #858f82;
+  --color-sage: #dde3db;
+  --color-ivory: #f5f4ef;
+  --color-olive: #505b50;
+  --color-numeral: #687566;
+  --color-decor: #858f82;
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -62,38 +67,38 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #151717;
-  --card: #ffffff;
-  --card-foreground: #151717;
-  --popover: #ffffff;
-  --popover-foreground: #151717;
-  --primary: #151717;
-  --primary-foreground: #ffffff;
-  --secondary: #f1f1f1;
-  --secondary-foreground: #151717;
-  --muted: #f1f1f1;
-  --muted-foreground: rgba(21, 23, 23, 0.65);
-  --accent: #f1f1f1;
-  --accent-foreground: #151717;
+  --background: #f5f4ef;
+  --foreground: #191d1a;
+  --card: #f5f4ef;
+  --card-foreground: #191d1a;
+  --popover: #f5f4ef;
+  --popover-foreground: #191d1a;
+  --primary: #191d1a;
+  --primary-foreground: #f5f4ef;
+  --secondary: #dde3db;
+  --secondary-foreground: #191d1a;
+  --muted: #dde3db;
+  --muted-foreground: #505b50;
+  --accent: #dde3db;
+  --accent-foreground: #191d1a;
   --destructive: #d92424;
-  --border: rgba(21, 23, 23, 0.12);
-  --input: rgba(21, 23, 23, 0.15);
-  --ring: #151717;
-  --chart-1: #151717;
-  --chart-2: #b3b3b3;
-  --chart-3: #383a3a;
-  --chart-4: #f1f1f1;
-  --chart-5: #ededed;
+  --border: rgba(25, 29, 26, 0.12);
+  --input: rgba(25, 29, 26, 0.15);
+  --ring: #191d1a;
+  --chart-1: #191d1a;
+  --chart-2: #858f82;
+  --chart-3: #505b50;
+  --chart-4: #dde3db;
+  --chart-5: #f5f4ef;
   --radius: 0px;
-  --sidebar: #f1f1f1;
-  --sidebar-foreground: #151717;
-  --sidebar-primary: #151717;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #151717;
-  --sidebar-border: rgba(21, 23, 23, 0.12);
-  --sidebar-ring: #151717;
+  --sidebar: #dde3db;
+  --sidebar-foreground: #191d1a;
+  --sidebar-primary: #191d1a;
+  --sidebar-primary-foreground: #f5f4ef;
+  --sidebar-accent: #f5f4ef;
+  --sidebar-accent-foreground: #191d1a;
+  --sidebar-border: rgba(25, 29, 26, 0.12);
+  --sidebar-ring: #191d1a;
   --display-hero: clamp(3.25rem, 9vw, 8.75rem);
   --display-lg: clamp(2.75rem, 6vw, 4.5rem);
   --display-md: clamp(1.5rem, 2.5vw, 2.25rem);
@@ -121,7 +126,7 @@
   }
 
   body {
-    @apply bg-white font-sans text-charcoal antialiased;
+    @apply bg-ivory font-sans text-charcoal antialiased;
     font-feature-settings: "kern" 1;
   }
 
@@ -433,12 +438,14 @@
   .btn-text-roll-inner {
     position: relative;
     display: block;
-    height: 1.2em;
+    height: 1.4em;
     overflow: hidden;
   }
 
   .btn-text-roll-inner > span {
     display: block;
+    height: 1.4em;
+    line-height: 1.4em;
     transition: transform 0.5s var(--roll-ease);
   }
 
@@ -456,6 +463,19 @@
   .group:hover .btn-text-roll-inner > span[aria-hidden],
   .group\/button:hover .btn-text-roll-inner > span[aria-hidden] {
     transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-text-roll-inner > span {
+      transition: none;
+    }
+
+    .group:hover .btn-text-roll-inner > span:first-child,
+    .group\/button:hover .btn-text-roll-inner > span:first-child,
+    .group:hover .btn-text-roll-inner > span[aria-hidden],
+    .group\/button:hover .btn-text-roll-inner > span[aria-hidden] {
+      transform: none;
+    }
   }
 
   /* Site rhythm — denser than FIND’s 150px so stacked sections don’t feel empty */

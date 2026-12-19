@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <Container className="flex min-h-[60vh] flex-col justify-center py-24">
-      <p className="label-mono text-steel">404</p>
+      <p className="label-mono text-olive">404</p>
       <h1 className="text-section mt-4 text-charcoal">
         Page not found.
       </h1>

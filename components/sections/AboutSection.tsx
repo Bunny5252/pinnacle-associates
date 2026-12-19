@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function AboutSection({ showHeader = true }: { showHeader?: boolean }) {
   return (
-    <section id="about" className="bg-white">
+    <section id="about" className="bg-sage">
       <Container className="section-space">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="relative lg:col-span-5">

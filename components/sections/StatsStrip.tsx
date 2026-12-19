@@ -8,14 +8,14 @@ import { stats } from "@/lib/data/stats";
 
 export function StatsStrip() {
   return (
-    <section className="bg-white">
+    <section className="bg-ivory">
       <Container className="pt-5 pb-16 md:pt-8 md:pb-[6.5rem]">
         <GsapReveal>
           <SectionLabel>By the numbers</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-charcoal">
             A compact bench. Real years on site.
           </h2>
-          <p className="mt-4 max-w-xl text-body text-steel-dark">
+          <p className="mt-4 max-w-xl text-body text-olive">
             Engineers who still show up for pours, finishes, and client
             walkthroughs.
           </p>
@@ -25,17 +25,19 @@ export function StatsStrip() {
           {stats.map((stat) => (
             <div
               key={stat.title}
-              className="gsap-reveal-item reveal-hidden grid gap-4 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:items-start sm:gap-12 lg:grid-cols-[minmax(0,11rem)_minmax(0,18rem)_minmax(0,1fr)] lg:gap-14"
+              className="gsap-reveal-item reveal-hidden grid gap-3 sm:grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] sm:items-start sm:gap-8"
             >
-              <p className="text-stat-numeral text-charcoal">
+              <p className="text-stat-numeral text-numeral">
                 <CountUp value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="text-xl font-medium tracking-[-0.02em] text-charcoal md:text-2xl">
-                {stat.title}
-              </p>
-              <p className="max-w-md text-sm leading-relaxed text-steel-dark md:text-base lg:pt-1">
-                {stat.description}
-              </p>
+              <div className="max-w-xl sm:pt-2">
+                <p className="text-xl font-medium tracking-[-0.02em] text-charcoal md:text-2xl">
+                  {stat.title}
+                </p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-olive md:text-base">
+                  {stat.description}
+                </p>
+              </div>
             </div>
           ))}
         </GsapRevealBatch>

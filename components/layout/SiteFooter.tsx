@@ -53,7 +53,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="bg-[#151717] text-white">
+    <footer className="bg-[#191D1A] text-white">
       <Container className="pt-16 pb-10 sm:pt-24 lg:pt-[7.5rem] lg:pb-12">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
           <div>
@@ -62,7 +62,7 @@ export function SiteFooter() {
             </h2>
             <Link
               href="/contact"
-              className="group btn-text-roll mt-8 inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-white px-8 text-base font-medium text-[#151717] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02]"
+              className="group btn-text-roll mt-8 inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-[#F5F4EF] px-8 text-base font-medium text-[#191D1A] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02]"
             >
               <span className="btn-text-roll-inner">
                 <span>Start a project</span>

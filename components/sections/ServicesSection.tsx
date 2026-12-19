@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function ServicesSection() {
   return (
-    <section id="services" className="bg-white">
+    <section id="services" className="bg-ivory">
       <Container className="section-space">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <GsapReveal className="lg:col-span-4">
@@ -28,7 +28,7 @@ export function ServicesSection() {
                 <GsapReveal key={service.id} delay={index * 50} as="li">
                   <article
                     className={cn(
-                      "group cursor-pointer transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#f1f1f1]",
+                      "group cursor-pointer transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-sage",
                       service.indent ? "pl-6 sm:pl-10" : "pl-0"
                     )}
                   >

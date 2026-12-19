@@ -24,7 +24,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section id="clients" className="bg-[#f1f1f1]">
+    <section id="clients" className="bg-sage">
       <Container className="section-space">
         <GsapReveal>
           <SectionLabel>Clients</SectionLabel>
@@ -66,7 +66,7 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous testimonial"
-                  className="ml-2 flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-white"
+                  className="ml-2 flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-ivory"
                 >
                   ←
                 </button>
@@ -74,7 +74,7 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={goNext}
                   aria-label="Next testimonial"
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-white"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-hairline text-charcoal transition-colors duration-500 hover:bg-ivory"
                 >
                   →
                 </button>
