@@ -43,7 +43,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
   return (
     <div
       className={cn(
-        "fixed inset-0 z-50 bg-[#191D1A] lg:hidden",
+        "fixed inset-0 z-50 bg-heading lg:hidden",
         open ? "block" : "hidden"
       )}
       aria-hidden={!open}
@@ -92,7 +92,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
         <Button
           render={<Link href="/contact" onClick={onClose} tabIndex={open ? undefined : -1} />}
           size="lg"
-          className="w-full border-white bg-[#F5F4EF] text-[#191D1A] hover:bg-white/90"
+          className="w-full border-white/40 hover:border-white/70 bg-near-black text-white hover:bg-heading"
         >
           Get a Quote
         </Button>

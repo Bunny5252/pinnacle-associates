@@ -37,8 +37,8 @@ export function MainNav({
               "link-underline cursor-pointer text-[0.9375rem] font-medium tracking-[-0.01em] transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
               light
                 ? isActive
-                  ? "text-[#191D1A]"
-                  : "text-[#191D1A]/70 hover:text-[#191D1A]"
+                  ? "text-heading"
+                  : "text-heading/70 hover:text-heading"
                 : isActive
                   ? "text-white"
                   : "text-white/75 hover:text-white"
@@ -52,11 +52,10 @@ export function MainNav({
       <Button
         render={<Link href="/contact" />}
         size="sm"
-        className={
-          light
-            ? "bg-[#191D1A] text-white hover:bg-[#191D1A]/90"
-            : "border-white/30 bg-[#F5F4EF] text-[#191D1A] hover:bg-white/90"
-        }
+        className={cn(
+          "bg-near-black text-white hover:bg-heading",
+          light ? "focus-visible:outline-near-black" : "border-white/40 hover:border-white/70"
+        )}
       >
         Get a Quote
       </Button>

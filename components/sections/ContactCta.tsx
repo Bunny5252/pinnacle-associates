@@ -10,14 +10,14 @@ export function ContactCta() {
       <Container className="section-space-lg">
         <GsapReveal className="max-w-5xl">
           <h2 className="text-section text-charcoal">
-            Have a plot in mind?{" "}
+            Have a project in mind?{" "}
             <em className="font-serif font-medium italic">
-              Let&apos;s talk site.
+              Let&apos;s talk.
             </em>
           </h2>
           <p className="mt-6 max-w-xl text-body text-olive md:mt-8">
-            Send the location, scope, and timeline. We will reply about a visit
-            and the next practical step.
+            Get in touch with us to discuss your engineering, design and
+            construction requirements.
           </p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row md:mt-10">
             <Button render={<Link href="/contact" />} size="lg">

@@ -55,7 +55,7 @@ export function TestimonialsSection() {
                     className={cn(
                       "flex size-10 cursor-pointer items-center justify-center rounded-full border text-xs font-medium transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
                       index === activeIndex
-                        ? "border-charcoal bg-charcoal text-white"
+                        ? "border-primary bg-primary text-white"
                         : "border-hairline text-steel-dark hover:border-charcoal"
                     )}
                   >

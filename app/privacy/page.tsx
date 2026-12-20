@@ -58,8 +58,18 @@ export default function PrivacyPage() {
               data on our behalf include our website hosting provider (for
               example Vercel or Netlify, depending on deployment) and, when
               email delivery is enabled, an email delivery provider. The contact
-              page embeds a Google Maps view; Google may process technical data
-              such as IP address when that map loads. See{" "}
+              page uses Google Maps or a mobile map from OpenStreetMap.
+              The map provider may receive your IP address when the map loads.
+              See the{" "}
+              <a
+                href="https://osmfoundation.org/wiki/Privacy_Policy"
+                target="_blank"
+                rel="noreferrer"
+                className="link-underline text-charcoal"
+              >
+                OpenStreetMap Foundation Privacy Policy
+              </a>{" "}
+              and{" "}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"

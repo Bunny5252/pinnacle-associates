@@ -21,7 +21,7 @@ export function ProjectRenderBook({ slug, title }: ProjectRenderBookProps) {
       </p>
       <Link
         href={`/projects/${slug}/3d-docs`}
-        className="label-mono mt-6 inline-flex min-h-11 items-center border border-charcoal bg-charcoal px-5 text-xs text-white transition-colors hover:bg-transparent hover:text-charcoal"
+        className="label-mono mt-6 inline-flex min-h-11 items-center border border-transparent bg-primary px-5 text-xs text-white transition-colors hover:bg-primary-hover"
       >
         Open 3D documentation →
       </Link>

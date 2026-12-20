@@ -148,7 +148,7 @@ export function ThreeDBookTestimonial({
           {pages.map((page, index) => (
             <div
               key={page.src}
-              className="relative box-border h-full w-full cursor-grab overflow-hidden bg-[#e8e8e8]"
+              className="relative box-border h-full w-full cursor-grab overflow-hidden bg-sage"
             >
               <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-hairline bg-concrete-warm/95 px-3 py-1.5 backdrop-blur-sm">
                 <span className="truncate text-xs text-steel-dark">

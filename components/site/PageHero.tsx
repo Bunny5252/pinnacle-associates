@@ -10,10 +10,10 @@ type PageHeroProps = {
 
 export function PageHero({ label, title, description }: PageHeroProps) {
   return (
-    <section className="page-offset overflow-x-clip border-b border-white/10 bg-[#191D1A] text-white">
+    <section className="page-offset overflow-x-clip border-b border-white/10 bg-charcoal text-white">
       <Container className="pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-32">
         <Reveal>
-          <SectionLabel className="text-white/55">{label}</SectionLabel>
+          <SectionLabel className="text-sage/85">{label}</SectionLabel>
           <h1 className="text-section mt-5 max-w-4xl text-balance text-white">
             {title}
           </h1>

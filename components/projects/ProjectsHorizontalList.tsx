@@ -127,7 +127,7 @@ export function ProjectsHorizontalList({
             className={cn(
               "label-mono min-h-11 cursor-pointer border px-4 py-2.5 text-left transition-colors lg:min-h-10 lg:border-0 lg:px-0 lg:py-2",
               isActive
-                ? "border-charcoal text-charcoal lg:text-charcoal"
+                ? "border-primary text-primary"
                 : "border-hairline text-steel-dark hover:text-charcoal lg:border-0"
             )}
           >
@@ -145,7 +145,7 @@ export function ProjectsHorizontalList({
         <Container className="section-space">
           <SectionLabel>Projects</SectionLabel>
           <h1 className="text-section mt-5 font-medium text-charcoal">
-            Work, carefully delivered.
+            Happy spaces delivered.
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-steel-dark">
             Filter by category. Open a project for photographs, year, and place.
@@ -174,7 +174,7 @@ export function ProjectsHorizontalList({
                     />
                   </div>
                   <div className="mt-4 flex items-baseline justify-between gap-4">
-                    <h2 className="text-xl font-medium tracking-[-0.02em] text-charcoal group-hover:text-charcoal/70">
+                    <h2 className="text-xl font-medium tracking-[-0.02em] text-charcoal group-hover:text-primary">
                       {project.title}
                     </h2>
                     <p className="label-mono text-steel-dark">{project.year}</p>
@@ -201,10 +201,10 @@ export function ProjectsHorizontalList({
           <div className="flex h-full w-[min(36vw,28rem)] shrink-0 flex-col justify-center border-r border-hairline bg-ivory px-10 xl:w-[min(32vw,26rem)] xl:px-14">
             <SectionLabel>Projects</SectionLabel>
             <h1 className="text-section mt-5 font-medium text-charcoal">
-              Work, carefully delivered.
+              Happy spaces delivered.
             </h1>
             <p className="mt-4 text-base leading-relaxed text-steel-dark">
-              Towers, halls, industrial sheds, and interiors — named sites and years.
+              Project locations, completion years and photographs from actual site work.
             </p>
             {FilterNav}
           </div>
@@ -225,7 +225,7 @@ export function ProjectsHorizontalList({
                   sizes="52vw"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#191D1A]/80 via-[#191D1A]/20 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-overlay/20 to-transparent"
                   aria-hidden
                 />
               </div>

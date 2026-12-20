@@ -5,21 +5,21 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button btn-text-roll inline-flex shrink-0 items-center justify-center rounded-full border text-sm font-medium whitespace-nowrap transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 hover:scale-x-[1.02]",
+  "group/button btn-text-roll inline-flex shrink-0 items-center justify-center rounded-full border text-sm font-medium whitespace-nowrap transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 hover:scale-x-[1.02]",
   {
     variants: {
       variant: {
         default:
-          "border-[#191D1A] bg-[#191D1A] text-white hover:bg-[#191D1A]/90",
+          "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
         outline:
           "border-white/40 bg-transparent text-white hover:border-white hover:bg-white/5",
         secondary:
-          "border-[#191D1A] bg-[#191D1A] text-white hover:bg-[#191D1A]/90",
+          "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
         ghost:
-          "border-transparent bg-transparent text-[#191D1A] hover:bg-[#DDE3DB]",
-        link: "rounded-none border-transparent bg-transparent text-[#191D1A] underline-offset-4 hover:underline hover:scale-x-100",
+          "border-transparent bg-transparent text-primary hover:bg-sage",
+        link: "rounded-none border-transparent bg-transparent text-primary underline-offset-4 hover:underline hover:scale-x-100",
         darkOutline:
-          "border-[rgba(25,29,26,0.3)] bg-transparent text-[#191D1A] hover:bg-[#DDE3DB]",
+          "border-primary/60 bg-transparent text-primary hover:bg-sage",
       },
       size: {
         default: "h-12 gap-2 px-7",

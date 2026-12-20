@@ -58,7 +58,7 @@ export function ServicesScrollFlip({ hideCta = false }: ServicesScrollFlipProps)
                 className={cn(
                   "bg-sage",
                   index > 0 &&
-                    "shadow-[0_-18px_36px_rgba(25,29,26,0.08)]"
+                    "shadow-[0_-18px_36px_rgba(50,56,51,0.08)]"
                 )}
               >
                 <h3>

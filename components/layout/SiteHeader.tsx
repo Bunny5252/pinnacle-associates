@@ -72,7 +72,7 @@ export function SiteHeader() {
           "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           navHidden && !menuOpen ? "-translate-y-full" : "translate-y-0",
           !isHome || handoffComplete
-            ? "bg-[#191D1A] shadow-[0_1px_0_rgba(255,255,255,0.06)]"
+            ? "bg-heading shadow-[0_1px_0_rgba(255,255,255,0.06)]"
             : "bg-transparent"
         )}
       >
@@ -101,7 +101,7 @@ export function SiteHeader() {
             className={cn(
               "min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-3.5 py-2 text-sm font-medium transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-5 sm:py-2.5 lg:hidden",
               lightHero
-                ? "border-[#191D1A]/30 text-[#191D1A]"
+                ? "border-heading/30 text-heading"
                 : "border-white/30 text-white"
             )}
             aria-expanded={menuOpen}

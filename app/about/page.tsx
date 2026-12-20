@@ -22,7 +22,7 @@ export default function AboutPage() {
       />
       <PageHero
         label="About"
-        title="A Dahod firm built around civil engineering."
+        title="Civil engineering, from planning to execution."
         description="Founded in 2017 at Yusuf Corner. Homes, towers, and interiors delivered by engineers who stay on the work."
       />
       <AboutSection showHeader={false} />

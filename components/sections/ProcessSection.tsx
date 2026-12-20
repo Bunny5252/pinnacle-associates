@@ -19,11 +19,11 @@ export function ProcessSection() {
   });
 
   return (
-    <section id="process" className="bg-[#191D1A] text-white">
+    <section id="process" className="bg-ivory text-heading">
       <Container className="section-space">
         <GsapReveal>
-          <SectionLabel className="text-white/45">Process</SectionLabel>
-          <h2 className="text-section mt-5 max-w-3xl text-white">
+          <SectionLabel>Process</SectionLabel>
+          <h2 className="text-section mt-5 max-w-3xl text-heading">
             From first visit to keys.
           </h2>
         </GsapReveal>

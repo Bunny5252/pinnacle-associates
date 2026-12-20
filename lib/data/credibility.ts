@@ -6,9 +6,9 @@ export type CredibilityItem = {
 export const credibilityItems: CredibilityItem[] = [
   { title: "Founded 2017", detail: "Head office, Dahod" },
   { title: "Yusuf Corner office", detail: "Godi Road, Dahod" },
-  { title: "Civil and structural bench", detail: "B.Tech and M.E. credentials" },
+  { title: "structural bench", detail: "Mohammad Zozwala" },
   {
-    title: "Hussain Kaydawala & Talib Jiniya",
+    title: "Hussain Kaydawala, Talib Jiniya &  Mohammad Zozwala   ",
     detail: "Founding civil engineers",
   },
 ];

@@ -11,157 +11,86 @@ import {
   type LookbookImage,
   type LookbookRoom,
 } from "@/lib/data/lookbook";
-import { gsap, registerGsap } from "@/lib/gsap/register";
+
 import { useReducedMotion } from "@/lib/gsap/useReducedMotion";
 import { lockPageScroll, unlockPageScroll } from "@/lib/lenis-control";
 import { cn } from "@/lib/utils";
 
-function StageFrame({
+function StageSlide({
   image,
-  onOpen,
+  direction,
+  onFinish,
 }: {
   image: LookbookImage;
-  onOpen: (trigger: HTMLButtonElement) => void;
+  direction: 1 | -1;
+  onFinish?: () => void;
 }) {
+  const [ready, setReady] = useState(false);
   return (
-    <button
-      type="button"
-      onClick={(event) => onOpen(event.currentTarget)}
-      className="group relative block w-full cursor-zoom-in overflow-hidden border border-hairline bg-ivory text-left"
-      aria-label={`Open gallery: ${image.alt}`}
+    <div
+      aria-hidden={!!onFinish}
+      className={cn(
+        "absolute inset-0",
+        onFinish && !ready && "invisible",
+        onFinish && ready && "lookbook-slide"
+      )}
+      style={{ "--slide-from": direction === 1 ? "100%" : "-100%" } as React.CSSProperties}
+      onAnimationEnd={onFinish}
     >
-      <div
-        className={cn(
-          "relative w-full overflow-hidden",
-          image.aspect === "landscape"
-            ? "aspect-[16/10]"
-            : "aspect-[4/5] max-h-[70vh]"
-        )}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-          sizes="(max-width: 1024px) 100vw, 55vw"
-          priority
-        />
-      </div>
-    </button>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        className="object-cover"
+        sizes="(max-width: 1024px) 100vw, 55vw"
+        loading="eager"
+        onLoad={() => setReady(true)}
+      />
+    </div>
   );
 }
 
 export function InteriorLookbook() {
   const [activeRoomIndex, setActiveRoomIndex] = useState(0);
-  const [stageImageId, setStageImageId] = useState(lookbookRooms[0]!.coverId);
-  const [displayImage, setDisplayImage] = useState<LookbookImage>(
-    () => getRoomCover(lookbookRooms[0]!)
-  );
+  const [displayImage, setDisplayImage] = useState(() => getRoomCover(lookbookRooms[0]!));
+  const [slide, setSlide] = useState<{ image: LookbookImage; direction: 1 | -1 } | null>(null);
+  const [hovering, setHovering] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  const stageWrapRef = useRef<HTMLDivElement>(null);
-  const fadingRef = useRef(false);
   const triggerRef = useRef<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const prevRef = useRef<HTMLButtonElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
-  const hoverShuffleRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const stageImageIdRef = useRef(stageImageId);
-  const displayImageIdRef = useRef(displayImage.id);
-
-  stageImageIdRef.current = stageImageId;
-  displayImageIdRef.current = displayImage.id;
-
   const reducedMotion = useReducedMotion();
   const activeRoom = lookbookRooms[activeRoomIndex]!;
+  const stageImageId = slide?.image.id ?? displayImage.id;
 
-  const stopHoverShuffle = useCallback(() => {
-    if (hoverShuffleRef.current) {
-      clearInterval(hoverShuffleRef.current);
-      hoverShuffleRef.current = null;
+  const slideTo = useCallback((image: LookbookImage, direction: 1 | -1) => {
+    if (reducedMotion || image.id === displayImage.id) {
+      setSlide(null);
+      setDisplayImage(image);
+    } else {
+      setSlide({ image, direction });
     }
-  }, []);
+  }, [displayImage.id, reducedMotion]);
 
-  const crossfadeTo = useCallback(
-    (next: LookbookImage) => {
-      if (next.id === displayImageIdRef.current) return;
-      const wrap = stageWrapRef.current;
+  function selectRoom(room: LookbookRoom, index: number) {
+    if (index === activeRoomIndex) return;
+    setActiveRoomIndex(index);
+    slideTo(getRoomCover(room), index > activeRoomIndex ? 1 : -1);
+  }
 
-      if (reducedMotion || !wrap || fadingRef.current) {
-        setDisplayImage(next);
-        setStageImageId(next.id);
-        return;
-      }
+  const cycleRoomImage = useCallback((direction: 1 | -1) => {
+    const ids = activeRoom.imageIds;
+    const current = ids.indexOf(stageImageId);
+    const next = getLookbookImage(ids[(current + direction + ids.length) % ids.length]!);
+    if (next) slideTo(next, direction);
+  }, [activeRoom, slideTo, stageImageId]);
 
-      fadingRef.current = true;
-      registerGsap();
-      gsap.to(wrap, {
-        opacity: 0,
-        duration: 0.22,
-        ease: "power2.in",
-        onComplete: () => {
-          setDisplayImage(next);
-          setStageImageId(next.id);
-          gsap.fromTo(
-            wrap,
-            { opacity: 0 },
-            {
-              opacity: 1,
-              duration: 0.4,
-              ease: "power2.out",
-              onComplete: () => {
-                fadingRef.current = false;
-              },
-            }
-          );
-        },
-      });
-    },
-    [reducedMotion]
-  );
-
-  const selectRoom = useCallback(
-    (room: LookbookRoom, index: number) => {
-      setActiveRoomIndex(index);
-      const cover = getRoomCover(room);
-      crossfadeTo(cover);
-    },
-    [crossfadeTo]
-  );
-
-  const startHoverShuffle = useCallback(
-    (room: LookbookRoom, index: number) => {
-      stopHoverShuffle();
-      setActiveRoomIndex(index);
-      const cover = getRoomCover(room);
-      crossfadeTo(cover);
-
-      if (reducedMotion || room.imageIds.length < 2) return;
-
-      hoverShuffleRef.current = setInterval(() => {
-        const ids = room.imageIds;
-        const current = Math.max(0, ids.indexOf(stageImageIdRef.current));
-        const nextId = ids[(current + 1) % ids.length]!;
-        const next = getLookbookImage(nextId);
-        if (next) crossfadeTo(next);
-      }, 1800);
-    },
-    [crossfadeTo, reducedMotion, stopHoverShuffle]
-  );
-
-  useEffect(() => () => stopHoverShuffle(), [stopHoverShuffle]);
-
-  const cycleRoomImage = useCallback(
-    (direction: 1 | -1) => {
-      stopHoverShuffle();
-      const ids = activeRoom.imageIds;
-      const current = Math.max(0, ids.indexOf(stageImageId));
-      const nextId = ids[(current + direction + ids.length) % ids.length]!;
-      const next = getLookbookImage(nextId);
-      if (next) crossfadeTo(next);
-    },
-    [activeRoom.imageIds, crossfadeTo, stageImageId, stopHoverShuffle]
-  );
+  useEffect(() => {
+    if (!hovering || reducedMotion || slide || lightboxIndex !== null || activeRoom.imageIds.length < 2) return;
+    const timer = window.setTimeout(() => cycleRoomImage(1), 2200);
+    return () => window.clearTimeout(timer);
+  }, [hovering, reducedMotion, slide, lightboxIndex, activeRoom, cycleRoomImage]);
 
   const openLightbox = useCallback(
     (imageId: string, trigger?: HTMLElement | null) => {
@@ -256,7 +185,7 @@ export function InteriorLookbook() {
                 className="object-cover"
                 sizes="128px"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-[#191D1A]/55 px-2 py-2 text-left">
+              <span className="absolute inset-x-0 bottom-0 bg-overlay/70 px-2 py-2 text-left">
                 <span className="label-mono text-[0.65rem] text-white/90">
                   {String(index + 1).padStart(2, "0")} · {room.label}
                 </span>
@@ -271,19 +200,20 @@ export function InteriorLookbook() {
           className="hidden md:block lg:col-span-4"
           aria-label="Lookbook rooms"
         >
-          <ul className="divide-y divide-[rgba(21,23,23,0.12)] border-y border-hairline">
+          <ul className="divide-y divide-[rgba(50,56,51,0.12)] border-y border-hairline">
             {lookbookRooms.map((room, index) => {
               const active = index === activeRoomIndex;
               return (
                 <li key={room.id}>
                   <button
                     type="button"
-                    onClick={() => {
-                      stopHoverShuffle();
+                    onClick={() => selectRoom(room, index)}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType !== "mouse") return;
                       selectRoom(room, index);
+                      setHovering(true);
                     }}
-                    onMouseEnter={() => startHoverShuffle(room, index)}
-                    onMouseLeave={stopHoverShuffle}
+                    onPointerLeave={() => setHovering(false)}
                     className={cn(
                       "group flex w-full cursor-pointer flex-col gap-1 py-5 text-left transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-6",
                       active ? "bg-ivory/60" : "hover:bg-ivory/40"
@@ -321,12 +251,25 @@ export function InteriorLookbook() {
             {activeRoom.caption}
           </p>
 
-          <div ref={stageWrapRef}>
-            <StageFrame
-              image={displayImage}
-              onOpen={(trigger) => openLightbox(displayImage.id, trigger)}
-            />
-          </div>
+          <button
+            type="button"
+            onClick={(event) => openLightbox(displayImage.id, event.currentTarget)}
+            className="relative block aspect-[4/5] max-h-[70vh] w-full cursor-zoom-in overflow-hidden border border-hairline bg-ivory"
+            aria-label={`Open gallery: ${displayImage.alt}`}
+          >
+            <StageSlide key={displayImage.id} image={displayImage} direction={1} />
+            {slide && (
+              <StageSlide
+                key={slide.image.id}
+                image={slide.image}
+                direction={slide.direction}
+                onFinish={() => {
+                  setDisplayImage(slide.image);
+                  setSlide(null);
+                }}
+              />
+            )}
+          </button>
 
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="label-mono text-steel-dark">

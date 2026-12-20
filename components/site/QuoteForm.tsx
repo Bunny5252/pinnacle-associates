@@ -196,7 +196,7 @@ export function QuoteForm() {
               <SelectTrigger
                 id="projectType"
                 className={cn(
-                  "h-12 w-full rounded-none border-0 border-b border-hairline bg-transparent px-0 text-base font-medium tracking-[-0.01em] text-charcoal shadow-none focus-visible:border-charcoal focus-visible:ring-0 data-[size=default]:h-12 [&_svg]:opacity-50",
+                  "h-12 w-full rounded-none border-0 border-b border-input bg-transparent px-0 text-base font-medium tracking-[-0.01em] text-charcoal shadow-none focus-visible:border-primary focus-visible:ring-0 data-[size=default]:h-12 [&_svg]:opacity-50",
                   !field.value && "text-steel-dark/70"
                 )}
               >
@@ -252,11 +252,11 @@ export function QuoteForm() {
       <p className="text-xs leading-relaxed text-steel-dark">
         We use your details only to respond to this enquiry and schedule a site
         visit. See our{" "}
-        <Link href="/privacy" className="underline hover:text-charcoal">
+        <Link href="/privacy" className="underline hover:text-primary">
           privacy policy
         </Link>{" "}
         and{" "}
-        <Link href="/terms" className="underline hover:text-charcoal">
+        <Link href="/terms" className="underline hover:text-primary">
           terms of use
         </Link>
         .
@@ -267,11 +267,11 @@ export function QuoteForm() {
       </Button>
       <p className="text-xs text-steel-dark">
         By submitting you agree to our{" "}
-        <Link href="/privacy" className="underline hover:text-charcoal">
+        <Link href="/privacy" className="underline hover:text-primary">
           privacy policy
         </Link>{" "}
         and{" "}
-        <Link href="/terms" className="underline hover:text-charcoal">
+        <Link href="/terms" className="underline hover:text-primary">
           terms of use
         </Link>
         .

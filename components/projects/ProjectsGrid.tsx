@@ -24,7 +24,7 @@ type ProjectsGridProps = {
 export function ProjectsGrid({
   items = getListedProjects(),
   showFilters = true,
-  title = "Work, carefully delivered.",
+  title = "Happy spaces delivered.",
   description,
   limit,
 }: ProjectsGridProps) {

@@ -54,7 +54,7 @@ export function HandoverFilm({ className }: HandoverFilmProps) {
     <div
       ref={rootRef}
       className={cn(
-        "relative mx-auto aspect-[598/478] w-full max-w-[598px] overflow-hidden bg-[#191D1A] md:mx-0 lg:w-[598px]",
+        "relative mx-auto aspect-[598/478] w-full max-w-[598px] overflow-hidden bg-charcoal md:mx-0 lg:w-[598px]",
         className
       )}
     >
@@ -82,7 +82,7 @@ export function HandoverFilm({ className }: HandoverFilmProps) {
         </video>
       )}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D1A]/50 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/50 via-transparent to-transparent"
         aria-hidden
       />
       <p className="label-mono absolute bottom-4 left-4 text-white/70">

@@ -15,7 +15,7 @@ export function SectionLabel({
     <p
       className={cn(
         "label-mono",
-        accent ? "text-charcoal" : "text-olive",
+        accent ? "text-primary-hover" : "text-primary",
         className
       )}
     >

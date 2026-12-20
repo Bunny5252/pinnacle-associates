@@ -32,7 +32,7 @@ const SMOKE_Y_RATIO = [0.62, 0.48, 0.36, 0.26, 0.18, 0.1, 0.04, 0.02] as const;
 const SMOKE_B_Y_RATIO = [0.74, 0.58, 0.44, 0.32, 0.22, 0.12, 0.06, 0.03] as const;
 
 const CONTENT_OPACITY = [1, 0.65, 0.05, 0, 0, 0, 0, 0] as const;
-const CONTENT_Y = [0, 28, 56, 80, 100, 115, 125, 130] as const;
+const CONTENT_Y = [0, -16, -40, -64, -64, -64, -64, -64] as const;
 const CONTENT_SCALE = [1, 0.985, 0.97, 0.955, 0.94, 0.93, 0.925, 0.92] as const;
 
 const LOGO_OPACITY = [0, 0.1, 1, 1, 1, 1, 1, 1] as const;
@@ -158,7 +158,7 @@ export function FindCinematicHero() {
 
       gsap.fromTo(
         ".hero-copy",
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 1.05, ease: "power3.out", delay: 0.15 }
       );
 
@@ -250,7 +250,7 @@ export function FindCinematicHero() {
     >
       <section
         ref={stageRef}
-        className="sticky top-0 h-[var(--stage-height)] w-full overflow-hidden bg-[#c9d6e2] max-md:[--hero-roof:max(51svh,23rem)]"
+        className="sticky top-0 flex h-[var(--stage-height)] w-full flex-col overflow-hidden bg-[#c9d6e2]"
       >
         {/* 1. Sky */}
         <div ref={backRef} className="absolute inset-0 z-0 will-change-transform">
@@ -268,9 +268,9 @@ export function FindCinematicHero() {
         {/* 2. Copy sits under the header, clear of the roof */}
         <div
           ref={contentRef}
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] will-change-transform max-md:h-[var(--hero-roof)] max-md:pt-20 max-md:pb-2 md:inset-0 md:flex md:flex-col md:items-center md:pt-[clamp(6.5rem,14svh,8.5rem)]"
+          className="pointer-events-none relative z-[1] flex min-h-[max(51svh,23rem)] shrink-0 flex-col pt-20 pb-8 will-change-transform md:min-h-[max(54svh,calc(100svh-26rem))] md:pt-[clamp(6.5rem,14svh,8.5rem)] md:pb-10"
         >
-          <div className="hero-copy pointer-events-auto max-md:flex max-md:h-full max-md:flex-col max-md:justify-evenly">
+          <div className="hero-copy pointer-events-auto max-md:flex max-md:grow max-md:flex-col max-md:justify-evenly">
             <div className="hero-copy__title" aria-label="Built to Endure">
               <h1>
                 <span className="hero-copy__word hero-copy__word--mobile" aria-hidden>
@@ -313,7 +313,7 @@ export function FindCinematicHero() {
             <div className="hero-copy__actions">
               <Link
                 href="/about"
-                className="group/button btn-text-roll hero-cta inline-flex h-12 max-w-full items-center justify-center gap-2.5 rounded-full bg-[#191D1A] px-6 text-sm font-medium text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02] md:h-14 md:px-8 md:text-base"
+                className="group/button btn-text-roll hero-cta inline-flex h-12 max-w-full items-center justify-center gap-2.5 rounded-full bg-near-black hover:bg-heading focus-visible:outline-near-black px-6 text-sm font-medium text-white transition-[background-color,scale,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02] md:h-14 md:px-8 md:text-base"
               >
                 <span className="hero-cta__icon hero-cta__icon--spacer hidden md:flex" aria-hidden />
                 <span className="btn-text-roll-inner">
@@ -338,10 +338,10 @@ export function FindCinematicHero() {
           </div>
         </div>
 
-        {/* 3. Free house — rises over headline, stays through the handoff */}
+        {/* 3. Villa fills the space below the copy — rises over headline, stays through the handoff */}
         <div
           ref={houseRef}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] origin-bottom will-change-transform max-md:top-[var(--hero-roof)] md:h-[min(46svh,26rem)]"
+          className="pointer-events-none relative z-[2] min-h-0 flex-1 origin-bottom will-change-transform"
           aria-hidden
         >
           <Image

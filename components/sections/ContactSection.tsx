@@ -1,4 +1,5 @@
 import { Container } from "@/components/site/Container";
+import { OfficeMap } from "@/components/site/OfficeMap";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionLabel } from "@/components/site/SectionLabel";
@@ -16,7 +17,7 @@ export function ContactSection({ showMap = false }: ContactSectionProps) {
           <div className="lg:col-span-5">
             <Reveal>
               <SectionLabel>Contact</SectionLabel>
-              <h2 className="text-section mt-5">
+              <h2 className="text-section mt-5 text-heading">
                 Request a site visit.
               </h2>
               <p className="mt-5 max-w-md text-body text-steel-dark">
@@ -57,19 +58,7 @@ export function ContactSection({ showMap = false }: ContactSectionProps) {
           </Reveal>
         </div>
 
-        {showMap ? (
-          <Reveal className="mt-16" delay={80}>
-            <div className="overflow-hidden border border-hairline">
-              <iframe
-                title="Pinnacle Associates office location"
-                src={siteConfig.mapEmbedUrl}
-                className="h-72 w-full sm:h-96"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </Reveal>
-        ) : null}
+        {showMap ? <OfficeMap src={siteConfig.mapEmbedUrl} /> : null}
       </Container>
     </section>
   );

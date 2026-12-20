@@ -53,7 +53,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="bg-[#191D1A] text-white">
+    <footer className="bg-heading text-white">
       <Container className="pt-16 pb-10 sm:pt-24 lg:pt-[7.5rem] lg:pb-12">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-20">
           <div>
@@ -62,7 +62,7 @@ export function SiteFooter() {
             </h2>
             <Link
               href="/contact"
-              className="group btn-text-roll mt-8 inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-[#F5F4EF] px-8 text-base font-medium text-[#191D1A] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02]"
+              className="group btn-text-roll mt-8 inline-flex h-14 items-center gap-3 overflow-hidden rounded-full bg-ivory px-8 text-base font-medium text-heading transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-x-[1.02]"
             >
               <span className="btn-text-roll-inner">
                 <span>Start a project</span>
@@ -73,13 +73,13 @@ export function SiteFooter() {
 
             <div className="mt-14 grid gap-8 sm:grid-cols-2">
               <div>
-                <p className="text-sm text-white/55">Head Office</p>
+                <p className="text-sm text-sage/85">Head Office</p>
                 <p className="mt-2 text-base font-medium leading-snug tracking-[-0.01em]">
                   {siteConfig.address}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-white/55">Email Us</p>
+                <p className="text-sm text-sage/85">Email Us</p>
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="link-underline mt-2 inline-block text-lg font-medium tracking-[-0.01em]"
@@ -150,11 +150,11 @@ export function SiteFooter() {
         <p className="mt-16 text-[clamp(2.75rem,10vw,7.5rem)] font-semibold tracking-[-0.05em] leading-none text-white/90 lg:mt-24">
           PINNACLE
         </p>
-        <p className="mt-3 text-sm font-medium tracking-[0.2em] text-white/55 uppercase">
+        <p className="mt-3 text-sm font-medium tracking-[0.2em] text-sage/85 uppercase">
           Associates. Built to endure
         </p>
 
-          <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 text-sm text-sage/85 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2026 Pinnacle Associates, {siteConfig.location}. All rights
             reserved.

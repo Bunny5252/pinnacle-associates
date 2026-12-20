@@ -12,8 +12,13 @@ export function IndustrialStrip() {
         <Reveal>
           <SectionLabel className="text-off-white/70">Industrial</SectionLabel>
           <h2 className="text-section mt-4 max-w-2xl text-off-white">
-            Industrial sheds, frames, and rooftops, photographed on site.
+            From steel frame to finished shed
           </h2>
+          <p className="text-body mt-4 max-w-xl text-sage">
+            We used drone surveys and site photographs to track construction
+            in the Dahod region, from the first steel columns to the solar
+            panels on the roof.
+          </p>
         </Reveal>
 
         <div className="mt-8 flex gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] md:mt-10 [&::-webkit-scrollbar]:hidden">

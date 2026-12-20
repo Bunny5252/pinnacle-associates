@@ -13,7 +13,7 @@ export function StatsStrip() {
         <GsapReveal>
           <SectionLabel>By the numbers</SectionLabel>
           <h2 className="text-section mt-5 max-w-3xl text-charcoal">
-            A compact bench. Real years on site.
+            A dedicated civil engineering team. Real years on site.
           </h2>
           <p className="mt-4 max-w-xl text-body text-olive">
             Engineers who still show up for pours, finishes, and client

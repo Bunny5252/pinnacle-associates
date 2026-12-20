@@ -1,9 +1,10 @@
 "use client";
 
+import { useMediaQuery } from "@react-hook/media-query";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 
 import { gsap, registerGsap, useGSAP } from "@/lib/gsap/register";
 import { useReducedMotion } from "@/lib/gsap/useReducedMotion";
@@ -37,13 +38,15 @@ export function ProjectShowcase({
   const [previewVisible, setPreviewVisible] = useState(false);
   const reducedMotion = useReducedMotion();
 
+  const canHover = useMediaQuery("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+  const showPreview = canHover && !reducedMotion;
   const active = items[activeIndex] ?? items[0]!;
 
   useGSAP(
     () => {
       registerGsap();
       const preview = previewRef.current;
-      if (!preview || reducedMotion) return;
+      if (!preview || !showPreview) return;
 
       gsap.set(preview, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
       xTo.current = gsap.quickTo(preview, "x", {
@@ -55,11 +58,12 @@ export function ProjectShowcase({
         ease: "power3.out",
       });
     },
-    { scope: sectionRef, dependencies: [reducedMotion] }
+    { scope: sectionRef, dependencies: [showPreview], revertOnUpdate: true }
   );
 
-  const handleMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (reducedMotion || !sectionRef.current) return;
+  const handleMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!showPreview || event.pointerType !== "mouse" || !sectionRef.current) return;
+    setPreviewVisible(true);
     const rect = sectionRef.current.getBoundingClientRect();
     xTo.current?.(event.clientX - rect.left);
     yTo.current?.(event.clientY - rect.top);
@@ -69,63 +73,46 @@ export function ProjectShowcase({
     <div
       ref={sectionRef}
       className={cn("relative", className)}
-      onMouseMove={handleMove}
-      onMouseLeave={() => setPreviewVisible(false)}
+      onPointerMove={showPreview ? handleMove : undefined}
+      onPointerLeave={() => setPreviewVisible(false)}
     >
       {title ? (
-        <h3 className="mb-8 max-w-xl text-xl font-medium tracking-[-0.02em] text-white md:text-2xl">
+        <h3 className="mb-8 max-w-xl text-xl font-medium tracking-[-0.02em] text-heading md:text-2xl">
           {title}
         </h3>
       ) : null}
 
-      {/* Mobile / tablet: sticky image so photos are not hover-only */}
-      <div className="sticky top-20 z-10 mb-8 bg-[#191D1A] pb-2 md:hidden">
-        <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#383a3a] bg-[#1a1c1c]">
-          <Image
-            key={active.image}
-            src={active.image}
-            alt={active.imageAlt ?? active.title}
-            fill
-            sizes="100vw"
-            className="object-cover transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            priority={activeIndex === 0}
-          />
-        </div>
-        <p className="label-mono mt-3 text-white/40">
-          {active.year} · {active.title}
-        </p>
-      </div>
-
-      <ul className="divide-y divide-[#383a3a] border-y border-[#383a3a]">
+      <ul className="divide-y divide-hairline border-y border-hairline">
         {items.map((item, index) => (
           <li key={`${item.year}-${item.title}`}>
             <Link
               href={item.link}
               className={cn(
-                "group grid gap-4 py-10 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:gap-12 lg:py-12",
-                index === activeIndex ? "bg-[#1a1c1c]" : "hover:bg-[#1a1c1c]"
+                "group grid gap-4 px-4 py-10 md:px-6 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:gap-12 lg:py-12",
+                canHover && index === activeIndex && "bg-sage"
               )}
-              onMouseEnter={() => {
-                setActiveIndex(index);
-                setPreviewVisible(true);
+              onPointerEnter={(event) => {
+                if (canHover && event.pointerType === "mouse") {
+                  setActiveIndex(index);
+                } else {
+                  setPreviewVisible(false);
+                }
               }}
               onFocus={() => {
-                setActiveIndex(index);
-                setPreviewVisible(true);
+                if (canHover) setActiveIndex(index);
               }}
               onBlur={() => setPreviewVisible(false)}
-              onTouchStart={() => setActiveIndex(index)}
             >
-              <p className="label-mono text-white/40">{item.year}</p>
+              <p className="label-mono text-primary">{item.year}</p>
               <div>
-                <h3 className="text-2xl font-medium tracking-[-0.02em] text-white md:text-3xl">
+                <h3 className="text-2xl font-medium tracking-[-0.02em] text-heading md:text-3xl">
                   {item.title}
                 </h3>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/55">
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
                   {item.description}
                 </p>
               </div>
-              <span className="hidden items-center justify-end text-white/35 transition-colors group-hover:text-white sm:flex">
+              <span className="hidden items-center justify-end text-primary transition-colors group-hover:text-primary-hover sm:flex">
                 <ArrowUpRight className="size-5" aria-hidden />
               </span>
             </Link>
@@ -133,11 +120,11 @@ export function ProjectShowcase({
         ))}
       </ul>
 
-      {!reducedMotion ? (
+      {showPreview ? (
         <div
           ref={previewRef}
           className={cn(
-            "pointer-events-none absolute top-0 left-0 z-20 hidden h-56 w-72 overflow-hidden border border-white/15 bg-[#191D1A] shadow-[0_24px_60px_rgba(0,0,0,0.45)] md:block",
+            "pointer-events-none absolute top-0 left-0 z-20 hidden h-56 w-72 overflow-hidden border border-hairline bg-sage shadow-[0_24px_60px_rgba(50,56,51,0.22)] md:block",
             "transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
             previewVisible ? "opacity-100" : "opacity-0"
           )}
